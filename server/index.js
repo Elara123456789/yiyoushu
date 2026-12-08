@@ -52,7 +52,10 @@ const agentStateSvc = require('./agent-state');
 const skill = require('./skill');
 
 const PORT = process.env.PORT || 8787;
-const HOST = process.env.HOST || '127.0.0.1';
+// 云平台（Render/Railway/Fly 等）必须绑 0.0.0.0，否则平台路由打不进来 → 请求超时
+// 本地默认仍只监听 127.0.0.1，保持安全；需要局域网访问时显式设 HOST=0.0.0.0
+const ON_CLOUD = !!(process.env.RENDER || process.env.RAILWAY_ENVIRONMENT || process.env.FLY_APP_NAME);
+const HOST = process.env.HOST || (ON_CLOUD ? '0.0.0.0' : '127.0.0.1');
 const WEB_DIR = path.join(__dirname, '..', 'web');
 
 const MIME = {
