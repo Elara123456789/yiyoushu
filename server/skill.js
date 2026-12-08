@@ -174,14 +174,19 @@ function cashierUrl(input = {}) {
     order: brief(r.order),
     amount: amountText,
     cashier_url: r.payment.pay_url,
+    // 与官方文档字段同名：alipay.trade.page.pay 的 pageRedirectionData（GET 形态即完整跳转 URL）
+    pageRedirectionData: r.payment.pay_url,
+    page_redirection_data: r.payment.pay_url,
     pay_mode: mode.mode,
     pay_label: mode.label,
     is_real: !!mode.is_real,
     // 交给 alipay-bot 的两条命令（PC 智能体链路，见 SKILL/SKILL.md）
+    // 实测 alipay-bot 0.4.9：trigger-payment-signal 返回的是**一次性支付别名**（alipay_xxx），
+    // 不是 URL 短链；submit-payment 消费这个别名推进支付。
     next: {
       step1: `alipay-bot trigger-payment-signal --payment-link "${r.payment.pay_url}" --merchant-info "蚁有数 · ${itemNames} · ¥${amountText}" --amount "${amountText}"`,
-      step2: `alipay-bot submit-payment --payment-link <上一步返回的支付短链> --intent-summary "蚁有数采购 · ${itemNames} · ¥${amountText}"`,
-      note: '先 step1 把收银台链接压缩成支付短链，再 step2 交给支付宝接管授权与支付；完成后用 /api/skill/status 确认结果。',
+      step2: `alipay-bot submit-payment --payment-link <上一步返回的 paymentLink 别名> --intent-summary "蚁有数采购 · ${itemNames} · ¥${amountText}"`,
+      note: '先 step1 上报支付安全信号并拿到支付别名，再 step2 交给支付宝接管授权与支付；完成后用 /api/skill/status 确认结果。前置：alipay-bot apply-wallet + bind-wallet（开通 AI 钱包）。',
     },
   };
 }

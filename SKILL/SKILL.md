@@ -65,25 +65,52 @@ curl -s "$BASE/api/skill/status/<order_id>" -H "x-skill-token: $SKILL_TOKEN"
 返回 `paid`、`payment.status`、`trade_no`、`advice`。
 **这是判断支付结果的唯一依据。**
 
+### 附：两个与官方文档对齐的入口
+
+- `GET /api/skill/manifest`（公开）→ 服务发现清单，Agent 在拿令牌前先读它
+- `SKILL/references/create-cashier-url.js` → 支付上翻适配：`pageRedirectionData` → `alipay-bot` 支付别名
+
+## 前置：先开通 AI 钱包（只需一次）
+
+`alipay-bot` 需要有绑定的 AI 钱包才能推进支付（否则 `submit-payment` 返回 `SIGN_AND_PAYMENT_APPLY_FAILED`）：
+
+```bash
+alipay-bot check-wallet          # status: unbound / bound
+alipay-bot apply-wallet --agent-name "蚁有数采购Agent"   # 返回 accessUrl + 二维码
+# 用户用支付宝扫码同意 → 拿到 6 位授权码
+alipay-bot bind-wallet --code 123456
+alipay-bot check-wallet          # 应为 bound
+```
+
+**注意**：扫码授权必须用户本人完成，Agent 不得代扫、代填授权码。
+
 ## 支付流程（严格按顺序）
 
 1. 选品，把品名、规格、单价、起订量复述给用户
 2. 建草稿单，把服务端返回的 **total** 明确报给用户，等用户确认
-3. 取 `cashier_url`
-4. 压缩支付链接（把链接变成二维码/短链，防止参数过长）：
+3. 取 `pageRedirectionData`（= `cashier_url`，`alipay.trade.page.pay` 的 GET 形态完整跳转串）
+4. 上报支付安全信号，拿到**一次性支付别名**（`pageRedirectionData` 太长，不能直接塞进后续调用）：
 
    ```bash
    alipay-bot trigger-payment-signal \
-     --payment-link "<cashier_url>" \
+     --payment-link "<pageRedirectionData>" \
      --merchant-info "蚁有数 · <商品名> · ¥<amount>" \
      --amount "<amount>"
+   # 返回：{ "success": true, "paymentLink": "alipay_xxxxx", "degraded": false }
    ```
 
-5. 交给支付宝接管支付（用户授权、支付确认、密码/人脸都由支付宝完成）：
+   也可以直接调适配脚本（自动完成第 3+4 步）：
+
+   ```bash
+   SKILL_TOKEN=xxx node SKILL/references/create-cashier-url.js --order <order_id>
+   # 返回 payment_link（别名）、degraded、page_redirection_length
+   ```
+
+5. 用**别名**交给支付宝接管支付（用户授权、支付确认、密码/人脸都由支付宝完成）：
 
    ```bash
    alipay-bot submit-payment \
-     --payment-link <上一步返回的支付短链> \
+     --payment-link <上一步返回的 paymentLink 别名> \
      --intent-summary "蚁有数采购 · <商品名> · ¥<amount>"
    ```
 

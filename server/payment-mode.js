@@ -55,8 +55,8 @@ const MODES = {
     is_real: false,
     is_simulated: true,
     is_signed: true,
-    label: '支付宝沙箱 · 电脑网站支付（未验证 · 待授权）· 非真实交易',
-    badge: '沙箱支付 · 未验证 · 非真实交易',
+    label: '支付宝沙箱 · 电脑网站支付（真实签名 · 沙箱环境 · 非真实交易）',
+    badge: '沙箱支付 · 真实签名 · 非真实交易',
     status: 'unverified',
   },
   real_page_pay: {
