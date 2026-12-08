@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid" data-motion="off" data-product-motion="on">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>蚁有数 · 商家采购 Agent</title>
+<meta name="description" content="用对话整理采购需求，比价选品，并跟踪订单与周期采购任务。" />
+<meta name="page-type" content="software" />
+<meta name="site-kind" content="software" />
+<link rel="icon" href="/favicon.svg?v=blue" type="image/svg+xml" />
+<link rel="stylesheet" href="/design-tokens.css" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/workspace.css?v=20261207a" />
+<link rel="stylesheet" href="/assets/motion/motion.css" />
+<link rel="stylesheet" href="/ui-enhancements.css" />
+<link rel="stylesheet" href="/visual-system.css" />
+<link rel="stylesheet" href="/workbench-layout.css" />
+<link rel="stylesheet" href="/core-experience.css" />
+<link rel="stylesheet" href="/secondary-pages.css" />
+<link rel="stylesheet" href="/decision-transparency.css" />
+<link rel="stylesheet" href="/interface-audit.css?v=20261207a" />
+<link rel="stylesheet" href="/product-theme.css?v=20261207a" />
+<link rel="stylesheet" href="/supply-chain.css" />
+<link rel="stylesheet" href="/market.css" />
+</head>
+<body>
+
+
+<div class="app">
+  <svg class="glass-landscape" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--color-surface-subtle)"/><stop offset=".5" stop-color="var(--color-ice)"/><stop offset="1" stop-color="var(--color-workspace-wave)"/></linearGradient><linearGradient id="silk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--color-surface)"/><stop offset=".48" stop-color="var(--color-ice-mist)"/><stop offset="1" stop-color="var(--color-ice-lilac)"/></linearGradient><linearGradient id="rim"><stop stop-color="var(--color-surface-subtle)"/><stop offset=".5" stop-color="var(--color-ice-rim)"/><stop offset="1" stop-color="var(--color-ice-aqua)"/></linearGradient></defs><rect width="1600" height="1100" fill="var(--color-ice-sky)"/><path d="M-130 960C40 290 700 1130 1760-90L1770 1160H-130Z" fill="url(#ice)"/><path d="M-130 775C400 280 670 1250 1760 160L1770 730C950 1380 350 580-130 1110Z" fill="url(#silk)" opacity=".8"/><path d="M-100 780C410 300 780 1220 1740 170" fill="none" stroke="url(#rim)" stroke-width="4" opacity=".8"/><path d="M-40 1180C580 800 1050 1180 1740 650" fill="none" stroke="var(--color-surface)" stroke-width="160" opacity=".25"/></svg>
+
+  <a class="skip-link" href="#top">跳到采购工作区</a>
+  <aside class="sidebar" aria-label="工作空间导航">
+    <div class="brand">
+      <div class="logo">蚁</div>
+      <div class="brand-text">
+        <span class="brand-name">蚁有数</span>
+        <p>商家采购 Agent</p>
+      </div>
+    </div>
+
+    <div class="nav-label">工作空间</div>
+    <nav class="tabs" id="tabs" aria-label="主导航">
+      <button class="tab active" data-view="work" aria-label="采购工作台" title="采购工作台" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>采购工作台</span></button>
+      <button class="tab" data-view="orders" aria-label="采购订单" title="采购订单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l3 3v15H4V6zM8 10h8M8 14h8M8 18h5"/></svg><span>采购订单</span><span class="nav-count" hidden></span></button>
+      <button class="tab" data-view="tasks" aria-label="采购任务" title="采购任务"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h3"/></svg><span>采购任务</span><span class="nav-count" hidden></span></button>
+      <button class="tab" data-view="supply" aria-label="供应链图谱" title="供应链图谱"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 6.2v4.3m0 0L6.4 17M12 10.5l5.6 6.5"/></svg><span>供应链图谱</span></button>
+      <a class="tab" href="/shop.html" aria-label="采购市场" title="采购市场" style="text-decoration:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.5 10H5.5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span>采购市场</span></a>
+      <button class="tab" data-view="memory" aria-label="采购记忆" title="采购记忆"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm9 3a3 3 0 0 1 3-3h5v15h-4a4 4 0 0 0-4 2"/></svg><span>采购记忆</span></button>
+    </nav>
+    <div class="sidebar-note"><button class="link-btn" id="capabilityInfo">运行环境与记录</button><button class="link-btn" id="collapseNav" aria-expanded="true">收起导航</button></div>
+    <div class="sidebar-footer"><span class="workspace-avatar">店</span><div><strong>商家工作空间</strong><p>本机运行 <span>v1.0.0</span></p></div></div>
+  </aside>
+
+  <header class="topbar">
+    <a href="/shop.html">采购市场</a>
+    <a href="/mobile.html">阿数 · 手机工作台</a>
+    <div class="breadcrumb">工作空间 <span>/</span> <strong id="viewTitle">采购工作台</strong></div>
+    <div class="topbar-right"><button class="link-btn" id="glassMotionToggle">关闭动效</button><button class="link-btn" id="mobileCapabilityInfo">运行环境</button>
+      <div class="provider-badge" id="providerBadge" title="当前支付通道">
+        <span class="dot"></span><span id="providerText">支付通道加载中</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-switch" role="group" aria-label="工作台面板"><button data-panel="chat" aria-pressed="true">采购对话</button><button data-panel="plan" aria-pressed="false">查看方案</button></div>
+  <main id="top" tabindex="-1">
+
+    <!-- ===== 工作台 ===== -->
+    <section class="view active" id="view-work">
+      <div class="col-chat">
+        <div class="col-head">
+          <div><span class="col-title">采购对话</span><span class="chat-status">告诉我，这次需要买什么</span></div>
+          <button class="link-btn" id="resetDraft">＋ 新对话</button>
+        </div>
+        <div class="chat-body" id="chatBody" role="log" aria-label="采购对话记录" aria-relevant="additions"></div>
+        <div class="chat-foot"><div id="entryControls" hidden></div><div id="chatError" class="inline-error" role="alert" hidden><span></span><button class="link-btn" id="retryChat">重试</button></div>
+          <div class="quick-row" id="quickRow"></div>
+          <label class="input-label" for="chatInput">采购需求</label>
+          <div class="input-wrap">
+            <textarea id="chatInput" name="purchase-request" autocomplete="off" rows="2" placeholder="例如：买 500 个打包盒，预算 200 元…" aria-describedby="inputHint"></textarea>
+            <button class="send-btn btn" id="sendBtn" aria-label="发送采购需求">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg>
+            </button>
+          </div>
+          <p class="input-hint" id="inputHint">Enter 发送 <span>Shift + Enter 换行</span></p>
+        </div>
+      </div>
+
+      <div class="col-main" id="mainCol"></div>
+    </section>
+
+    <!-- ===== 订单 ===== -->
+    <section class="view" id="view-orders">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>采购订单</h2>
+            <p class="muted">下单、支付、供应商处理与交付进度</p>
+          </div>
+          <button class="ghost-btn" id="refreshOrders">刷新</button>
+        </div>
+        <div id="ordersList" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- ===== 任务 ===== -->
+    <section class="view" id="view-tasks">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>采购任务</h2>
+            <p class="muted">定时 / 周期任务，到点生成待确认订单</p>
+          </div>
+          <button class="ghost-btn" id="refreshTasks">刷新</button>
+        </div>
+        <div id="tasksList" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- ===== 供应链图谱 ===== -->
+    <section class="view" id="view-supply">
+      <div class="page supply-page" id="supplyPage">
+        <div class="page-head">
+          <div>
+            <h2>供应链图谱</h2>
+            <p class="muted" id="supplySubtitle">按商家与上下游节点浏览，进店看供应能力，直接询价。</p>
+          </div>
+          <button class="ghost-btn" id="refreshSupply">刷新</button>
+        </div>
+        <div class="supply-modes" role="tablist" aria-label="供应链视图">
+          <button type="button" role="tab" data-supply-mode="market" aria-selected="true">
+            <span class="sm-title">商家浏览</span>
+            <span class="sm-sub" id="marketTabSub">卡片流 · 进店看清单与询价</span>
+          </button>
+          <button type="button" role="tab" data-supply-mode="lens" aria-selected="false">
+            <span class="sm-title">品类图谱</span>
+            <span class="sm-sub">七大类 · 品类—品相资料</span>
+          </button>
+        </div>
+        <div id="marketRoot">
+          <!-- 静态骨架：JS 起来前先占位，避免首屏空白 -->
+          <div class="market-skeleton" aria-hidden="true">
+            <div class="sk-bar"></div>
+            <div class="sk-card"></div>
+            <div class="sk-card"></div>
+          </div>
+        </div>
+        <div id="supplyBody" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===== 记忆 ===== -->
+    <section class="view" id="view-memory">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>采购记忆</h2>
+            <p class="muted">历史商品、供应商与长期偏好，可随时删除</p>
+          </div>
+          <button class="ghost-btn" id="refreshMemory">刷新</button>
+        </div>
+        <div id="memoryBody"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" role="status" aria-live="polite"></div>
+
+<script src="/app.js?v=20261207a"></script>
+<script src="/workbench-layout.js"></script>
+<script src="/core-experience.js"></script>
+<script src="/secondary-pages.js"></script>
+<script src="/decision-transparency.js"></script>
+<script src="/ui-enhancements.js?v=20261207a"></script>
+<script src="/product-motion.js"></script>
+<script src="/supply-chain.js"></script>
+<script src="/market.js"></script>
+<!-- Optional decorative motion runtime disabled; response state is driven by fetch results. -->
+</body>
+</html>

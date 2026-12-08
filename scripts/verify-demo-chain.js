@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict');
+
+// Run against the isolated instance created by verify-v1.
+module.exports=async function demoChain(call,ok,base){
+  const items=[{sku_id:'sku_b1000_hf',qty:500,qty_unit:'个'},{sku_id:'sku_t200_hf',qty:20,qty_unit:'包'},{sku_id:'sku_g100_hf',qty:10,qty_unit:'包'}];
+  const {session_id}=await call('/api/session',{});
+  const message=await call('/api/chat',{session_id,text:'帮我把下周需要的打包盒、餐巾纸和手套准备好，总预算500元，优先找之前的供应商。'});
+  assert.ok(message.cards.length);ok('01 对话返回结构化采购卡');
+  const stocks=(await call('/api/inventory')).inventory;
+  assert.ok(items.every(i=>stocks.some(row=>row.sku_id===i.sku_id)));ok('02 读取三种物料库存');
+  const calc=await call('/api/replenish/calc',{inventory_ids:stocks.filter(s=>items.some(i=>i.sku_id===s.sku_id)).map(s=>s.id)});assert.ok(calc.items.every(i=>Number.isFinite(i.suggest_qty)));ok('03 按台账测算补货数量');
+  const quotes=await call('/api/suppliers/sup_hf/quotes');assert.ok(quotes.quotes.length>=2);ok('04 读取原供应商报价记录');
+  const alerts=await call('/api/alerts');assert.ok(alerts.alerts.some(a=>a.change_pct===17.9));ok('05 168 到 198 的涨幅为 17.9%');
+  assert.ok(message.cards.find(c=>c.card_type==='supplier_compare').payload.suppliers.length>=2);ok('06 对照原供应商与备用供应商档案');
+  const task=await call('/api/purchase-tasks',{items,session_id,budget:500});
+  const revised=await call('/api/purchase-tasks/'+task.id+'/recalc',{item_index:1,qty:30});
+  assert.equal(revised.id,task.id);assert.equal(revised.items[1].qty,30);ok('07 调整第二项数量并保留清单编号');
+  assert.ok(revised.total!==task.total && revised.total<=500);ok('08 重算整单');
+  const create=()=>call('/api/orders',{session_id,purchase_task_id:task.id,total:0.01});
+  const {order}=await create();const url='/api/orders/'+order.id;
+  const review=await call(url+'/review',{});assert.equal(review.reviewed_total,revised.total);ok('09 核对三项货品与审核金额');
+  const confirm=await call(url+'/confirm',{review_token:review.review_token,idempotency_key:'multi'});
+  assert.equal(confirm.order.status,'awaiting_payment');ok('10 商户确认后创建模拟支付单');
+  await fetch(confirm.payment.pay_url);
+  const pay=await fetch(base+'/mock-alipay/pay',{method:'POST',body:new URLSearchParams({out_trade_no:order.no})});
+  assert.ok(pay.ok);assert.equal((await call(url)).order.status,'paid');ok('11 服务端确认已支付');
+  assert.equal((await call('/api/purchase-tasks/'+task.id)).order_id,order.id);ok('12 采购任务可追溯至订单');
+  const shipped=await call(url+'/ship',{});assert.ok(shipped.fulfillment.simulated);ok('13 显式模拟发货');
+  const received=await call(url+'/receive',{});assert.equal(received.agent_state.state,'completed');ok('14 显式收货后完成');
+  const finalStock=(await call('/api/inventory')).inventory;
+  for(const i of order.items)assert.equal(finalStock.find(r=>r.sku_id===i.sku_id).on_hand-stocks.find(r=>r.sku_id===i.sku_id).on_hand,i.billable_qty);
+  assert.ok((await call('/api/memory')).items.some(i=>i.last_order_id===order.id));ok('15 三项库存与采购记忆更新');
+  const conflict=await call('/api/purchase-tasks',{session_id,items,budget:1});assert.equal(conflict.status,'conflicts');assert.equal((await call('/api/agent-state?session_id='+session_id)).state,'warning');ok('异常：总预算不足');
+  await call('/api/inventory/'+stocks[0].id+'/adjust',{daily_usage:null});
+  assert.equal((await call('/api/replenish/calc',{session_id},422)).suggest_qty,null);ok('异常：缺少消耗量，拒绝推测补货数量');
+  const next=await create();const nextUrl='/api/orders/'+next.order.id;
+  const nextReview=await call(nextUrl+'/review',{});
+  const nextPay=await call(nextUrl+'/confirm',{review_token:nextReview.review_token});
+  await call(nextUrl+'/cancel',{});assert.equal((await call(nextUrl)).order.status,'cancelled');ok('异常：取消后关闭待支付订单');
+  const payment=await call('/api/payments/'+nextPay.payment.id);
+  assert.equal(payment.payment.status,'closed');
+};

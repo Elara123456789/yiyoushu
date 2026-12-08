@@ -1,0 +1,35 @@
+{
+  "name": "procure-agent",
+  "version": "1.1.0",
+  "private": true,
+  "description": "蚁有数 · 商家采购 Agent —— PAYATHON 2026 · Agent Pay 赛道（商家接入 PC 端智能体：电脑网站支付 + 商家下单 Skill + alipay-bot）",
+  "scripts": {
+    "start": "node server/index.js",
+    "verify": "node scripts/verify-payment.js",
+    "verify:payment": "node scripts/verify-payment.js",
+    "sandbox:check": "node scripts/check-sandbox.js",
+    "demo:seed": "node scripts/seed-demo.js",
+    "test": "node --test test/*.test.js",
+    "reset": "node -e \"require('fs').rmSync('data/db.json',{force:true});console.log('数据已清空')\"",
+    "verify:flows": "node scripts/verify-flows.js",
+    "verify:ai": "node scripts/verify-ai-flows.js",
+    "verify:supply-chain": "node scripts/verify-supply-chain.js",
+    "verify:market": "node scripts/verify-market.js",
+    "verify:tasks": "node scripts/verify-tasks.js",
+    "verify:miniapp": "node scripts/verify-miniapp.js",
+    "ai:check": "node scripts/check-ai.js",
+    "verify:real-ai": "node scripts/verify-real-ai.js",
+    "migrate": "node scripts/migrate-v06.js",
+    "verify:v1": "node scripts/verify-v1.js",
+    "verify:market-research": "node scripts/verify-market-research.js",
+    "verify:agent-pay": "node scripts/verify-agent-pay.js",
+    "demo:reset": "node scripts/demo-reset.js",
+    "verify:shop": "node scripts/verify-shop.js",
+    "verify:chat-ui": "node scripts/verify-chat-ui.mjs",
+    "aipay:link": "node scripts/aipay-link.js",
+    "aipay:demo": "node scripts/agent-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

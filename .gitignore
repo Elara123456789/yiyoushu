@@ -1,0 +1,29 @@
+# 蚁有数 v1.0 · 主工程忽略规则
+# 由 v0.6.0 原始 .gitignore 恢复（早期解压剥掉了前导点），并按 v1.0 安全要求扩充。
+
+node_modules/
+.DS_Store
+*.log
+.playwright-cli/
+
+# 运行时数据：含本地演示订单、会话与业务记录，不入库
+data/db.json
+data/db.json.tmp
+data/db.json.*
+data/*.bak-*
+
+# 模拟支付签名密钥（本地演示密钥也一律不入库）
+data/keys/
+*.pem
+
+# 本地环境配置（示例文件 env.example / env.deepseek.example 保留入库）
+.env
+.env.*
+!env.example
+!env.deepseek.example
+
+# 测试副本：verify-* 脚本在 work/ 下起的独立空库实例，数量多且可随时重建
+work/
+
+# 解压残留：v0.6 自带的 git 对象库被剥成无点目录，不是本仓库的 .git
+git/

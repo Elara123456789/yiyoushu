@@ -1,0 +1,21 @@
+'use strict';
+require('../server/env');
+const fs=require('node:fs'),path=require('node:path');
+const ai=require('../server/understanding');
+(async()=>{
+  const status=ai.status();
+  if(status.mode!=='model'||!status.configured) throw new Error('请在本机 .env 中设置 AI_MODE=model、AI_BASE_URL、AI_MODEL、AI_API_KEY。');
+  const now=Date.now();
+  const initial=await ai.parse('帮我采购500个1000ml打包盒，含运费总预算200元',{now});
+  if(initial.clarification||initial.slots.qty!==500||initial.slots.volume_ml!==1000||initial.slots.budget!==200) throw new Error('首次采购抽取未通过验收，请检查模型输出。');
+  const current={category:'打包盒',qty:500,qty_unit:'个',volume_ml:1000,budget:200};
+  const twice=await ai.parse('数量翻一倍，其余条件不变',{now,draft:current});
+  if(twice.clarification||twice.slots.qty!==1000||('budget' in twice.slots)) throw new Error('连续修改验收未通过：应只更新数量。');
+  const clear=await ai.parse('预算不限制了，别改数量',{now,draft:current});
+  if(clear.clarification||!clear.clear_fields.includes('budget')||('qty' in clear.slots)) throw new Error('取消条件验收未通过。');
+  const ambiguous=await ai.parse('数量改成500还是1000个呢，先别替我决定',{now,draft:current});
+  if(!ambiguous.clarification) throw new Error('歧义追问验收未通过，模型不应自行选择数量。');
+  const result={ok:true,model:status.model,at:new Date().toISOString(),cases:['首次采购','连续修改数量','明确清除预算','歧义追问'],scope:'真实服务四项基本抽取验收；不代表生产稳定性或支付接入验收'};
+  const work=path.join(__dirname,'..','work');fs.mkdirSync(work,{recursive:true});fs.writeFileSync(path.join(work,'real-model-check.json'),JSON.stringify(result,null,2));
+  console.log(JSON.stringify(result,null,2));
+})().catch(error=>{console.error(error.code||error.message);process.exitCode=1;});

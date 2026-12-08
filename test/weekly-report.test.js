@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const store=require('../server/store');
+const {weekly}=require('../server/reports');
+test('周报只对同单位、有效、不同供应商的含运费报价计算节省额',t=>{
+  const now=Date.UTC(2026,11,7,0);
+  const item={sku_id:'sku_b1000_hf',base_unit:'个',billable_qty:500,price_per_unit:.19,goods_amount:95,freight:12,total:107,supplier:{id:'sup_hf',name:'演示供应商'}};
+  const db={orders:{o:{id:'o',status:'paid',paid_at:now,total:107,items:[item]}},reports:{},quotes:{}};
+  t.mock.method(store,'get',()=>db);
+  t.mock.method(store,'save',()=>{});
+  const ctx={merchant_id:'m_demo',simulated:true,data_origin:'demo'};
+  const quote={id:'a',sku_id:item.sku_id,supplier_id:'sup_hf',unit:'个',price:.19,freight:12,moq:500,recorded_at:now-1,valid_until:now+1};
+  db.quotes.a=quote;
+  assert.equal(weekly(ctx,now).savings.value,null);
+  db.quotes.b={...quote,id:'b',supplier_id:'sup_sf',price:.24};
+  assert.equal(weekly(ctx,now).savings.value,25);
+  db.quotes.b.unit='箱';
+  assert.equal(weekly(ctx,now).savings.value,null);
+});

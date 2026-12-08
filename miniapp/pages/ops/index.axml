@@ -1,0 +1,1 @@
+<view class="card">本周采购额 {{week}}</view><view class="card" a:for="{{rows}}" a:key="id">{{item.name}} · 库存 {{item.on_hand}}{{item.unit}}</view><view>{{error}}</view>

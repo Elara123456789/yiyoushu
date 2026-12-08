@@ -1,0 +1,46 @@
+<view class="page">
+  <view a:if="{{error}}" class="error-box"><text>{{error}}</text><view class="btn btn-ghost btn-small mt16" onTap="load">重试</view></view>
+  <view a:if="{{loading}}" class="card empty"><text>正在读取商家…</text></view>
+
+  <block a:if="{{merchant}}">
+    <view class="card">
+      <view class="row">
+        <text class="name">{{merchant.name}}</text>
+        <text class="pill">{{merchant.kindLabel}}</text>
+      </view>
+      <text class="muted mt8">{{merchant.subtitle}}</text>
+      <view class="row mt8">
+        <text class="muted" a:for="{{about}}" a:key="label">{{item.label}}：{{item.value}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="sec">{{capTitle}}（{{rows.length}} 项）</view>
+      <text class="muted">{{capNote}}</text>
+      <view a:for="{{rows}}" a:key="key" class="cap-row">
+        <view a:for="{{item.cells}}" a:key="label" class="kv">
+          <text class="kv-label">{{item.label}}</text>
+          <text class="kv-value">{{item.value}}</text>
+        </view>
+        <text a:if="{{item.pending}}" class="pill amber">待验证</text>
+        <view class="btn btn-ghost btn-small mt16" onTap="askItem" data-item="{{item.item}}">询价这一项</view>
+      </view>
+      <view a:if="{{rows.length === 0}}" class="muted">这家没有列供应能力清单。</view>
+    </view>
+
+    <view class="card">
+      <view class="sec">去问一句</view>
+      <textarea class="ask-input" value="{{ask}}" placeholder="写清品项、数量和到货时间" onInput="onAsk" maxlength="500" />
+      <view class="btn btn-primary mt16" onTap="sendInquiry">发送询价</view>
+      <text class="tip">{{notice}}</text>
+
+      <view a:if="{{history.length}}" class="mt16">
+        <view class="sec">已发送 {{history.length}} 条</view>
+        <view a:for="{{history}}" a:key="id" class="history">
+          <text class="muted">{{item.when}}</text>
+          <text>{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

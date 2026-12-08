@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="card profile">
+    <view class="logo">店</view>
+    <view class="profile-main">
+      <text class="shop">{{shop}}</text>
+      <text class="muted">{{address}}</text>
+    </view>
+    <text class="pill">{{contact}}</text>
+  </view>
+
+  <view class="stats card">
+    <view class="stat"><text class="stat-num">{{stats.orders}}</text><text class="muted">累计采购</text></view>
+    <view class="stat"><text class="stat-num">{{stats.suppliers}}</text><text class="muted">合作供应商</text></view>
+    <view class="stat"><text class="stat-num">{{stats.items}}</text><text class="muted">记忆商品</text></view>
+  </view>
+
+  <view class="sec-title"><text>入口</text></view>
+  <view class="cell" onTap="goTasks"><text>周期采购任务</text><text class="arrow">{{taskText}} →</text></view>
+  <view class="cell" onTap="goSuppliers"><text>供应商与询价</text><text class="arrow">→</text></view>
+
+  <view class="sec-title"><text>采购记忆</text><text class="sub">最近买过</text></view>
+  <view a:for="{{memItems}}" a:key="sku_id" class="cell">
+    <view class="cell-main">
+      <text>{{item.name}}</text>
+      <text class="muted">{{item.spec_text}} · {{item.supplier_name}}</text>
+    </view>
+    <text class="arrow">{{item.times}} 次</text>
+  </view>
+  <view a:if="{{memItems.length === 0}}" class="card empty"><text>还没有采购记忆。完成第一单后会自动记下。</text></view>
+
+  <view class="about">
+    <text>蚁有数 · 商家采购 Agent v0.6.0</text>
+    <text>支付通道：{{provider}}</text>
+    <text>对话与记录只保存在本机服务；商品价格为演示数据。</text>
+  </view>
+</view>
+
+<form onSubmit="login"><input name="username" placeholder="账号"/><input name="password" password placeholder="密码"/><button form-type="submit">登录</button></form><view>{{account}}</view><view>官方 Agent Pay · 未实现 · 待授权</view>

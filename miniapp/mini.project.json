@@ -1,0 +1,13 @@
+{
+  "format": 2,
+  "compileOptions": {
+    "component2": true,
+    "enableParallelLoader": false
+  },
+  "developOptions": {
+    "hotReload": true
+  },
+  "scripts": {
+    "lint": "echo skip"
+  }
+}

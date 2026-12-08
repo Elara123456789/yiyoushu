@@ -1,0 +1,8 @@
+.search-row { margin-bottom: 16rpx; }
+.search { height: 80rpx; padding: 0 28rpx; border-radius: 999rpx; background: #fff; font-size: 28rpx; }
+.chips { white-space: nowrap; margin-bottom: 12rpx; }
+.chip { display: inline-block; height: 60rpx; line-height: 60rpx; padding: 0 24rpx; margin-right: 12rpx; border-radius: 999rpx; background: #fff; color: #5A6B85; font-size: 24rpx; border: 1rpx solid #DCE7F5; }
+.chip.on { background: #E3EDFB; color: #2F5EA8; border-color: #CFE0F8; font-weight: 600; }
+.sup { border: 1rpx solid #DCE7F5; }
+.sup-name { font-size: 30rpx; font-weight: 600; }
+.go { color: #447AC8; font-size: 24rpx; }

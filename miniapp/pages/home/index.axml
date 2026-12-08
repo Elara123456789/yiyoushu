@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="hero card">
+    <image class="hero-img" src="/images/ashu-home.png" mode="aspectFit" />
+    <view class="hero-body">
+      <view class="kicker">阿数说</view>
+      <text class="hero-text">{{brief}}</text>
+    </view>
+  </view>
+
+  <view a:if="{{error}}" class="error-box">
+    <text>{{error}}</text>
+    <view class="btn btn-ghost btn-small mt16" onTap="load">重试</view>
+  </view>
+
+  <block a:if="{{loading}}">
+    <view class="card empty"><text>正在读取今天的采购…</text></view>
+  </block>
+  <block a:else>
+    <view a:for="{{todos}}" a:key="key" class="todo" onTap="openTodo" data-to="{{item.to}}">
+      <view class="todo-ico">{{item.icon}}</view>
+      <view class="todo-main">
+        <text class="todo-title">{{item.title}}</text>
+        <text class="todo-sub">{{item.sub}}</text>
+      </view>
+      <text class="todo-go">{{item.go}}</text>
+    </view>
+    <view a:if="{{todos.length === 0}}" class="card empty"><text>今天没有待办。要补货说一句，我盯着就行。</text></view>
+  </block>
+
+  <view class="sec-title"><text>今天可以这样买</text><text class="sub">点一句就开始</text></view>
+  <view a:for="{{talks}}" a:key="label" class="talk {{index === 0 ? 'primary' : ''}}" onTap="pickTalk" data-text="{{item.text}}">
+    <text>{{item.label}}</text>
+    <text class="talk-arrow">→</text>
+  </view>
+
+  <view class="sec-title"><text>快捷入口</text><text class="sub">都在这一条线</text></view>
+  <view class="talk" onTap="goSuppliers">
+    <text>供应商与询价</text><text class="talk-arrow">→</text>
+  </view>
+  <view class="talk" onTap="goTasks">
+    <text>周期采购任务</text><text class="talk-arrow">→</text>
+  </view>
+</view>

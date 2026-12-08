@@ -1,0 +1,10 @@
+﻿{
+    "source_cutouts":  "docs/assets/ashu-src/*.png（原始抠图 PNG 母版，不参与页面加载）",
+    "files":  [
+                  "ashu-board.webp",
+                  "ashu-desk.webp",
+                  "ashu-ok.webp",
+                  "ashu-avatar.webp"
+              ],
+    "note":  "三姿态由用户提供的渲染图抠底切分；颜色采样自原图"
+}

@@ -1,0 +1,10 @@
+.name { flex: 1; font-size: 36rpx; font-weight: 600; }
+.sec { font-size: 24rpx; color: #5A6B85; margin-bottom: 8rpx; }
+.cap-row { padding: 16rpx 0; border-bottom: 1rpx solid #EDF1F7; }
+.cap-row:last-child { border-bottom: 0; }
+.kv { display: flex; gap: 16rpx; font-size: 26rpx; margin-bottom: 6rpx; }
+.kv-label { width: 160rpx; flex: 0 0 160rpx; color: #5A6B85; }
+.kv-value { flex: 1; }
+.ask-input { width: 100%; height: 160rpx; padding: 20rpx; box-sizing: border-box; border-radius: 20rpx; background: #EDF4FF; font-size: 28rpx; }
+.tip { display: block; margin-top: 16rpx; font-size: 22rpx; color: #8494AB; line-height: 1.7; }
+.history { padding: 12rpx 0; border-top: 1rpx solid #EDF1F7; font-size: 26rpx; }

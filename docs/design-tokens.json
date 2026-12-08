@@ -1,0 +1,2712 @@
+[
+  {
+    "name": "--color-sheen-core",
+    "value": "#ffffffa8",
+    "uses": [
+      "web/product-theme.css:52"
+    ]
+  },
+  {
+    "name": "--color-sheen-halo",
+    "value": "#73b3ff26",
+    "uses": [
+      "web/product-theme.css:52"
+    ]
+  },
+  {
+    "name": "--effect-glint-size",
+    "value": "320px",
+    "uses": [
+      "web/product-theme.css:52"
+    ]
+  },
+  {
+    "name": "--shadow-action-hover",
+    "value": "0 5px 14px var(--color-shadow-md)",
+    "uses": [
+      "web/product-theme.css:55"
+    ]
+  },
+  {
+    "name": "--color-workspace-wave",
+    "value": "#94b8ee",
+    "uses": [
+      "web/index.html:28"
+    ]
+  },
+  {
+    "name": "--opacity-landscape",
+    "value": ".5",
+    "uses": [
+      "web/product-theme.css:4"
+    ]
+  },
+  {
+    "name": "--color-glass",
+    "value": "#edf4ffe8",
+    "uses": [
+      "web/design-tokens.css:31",
+      "web/design-tokens.css:32",
+      "web/product-theme.css:23"
+    ]
+  },
+  {
+    "name": "--color-glass-strong",
+    "value": "#edf4fff5",
+    "uses": [
+      "web/design-tokens.css:31",
+      "web/product-theme.css:20",
+      "web/product-theme.css:26",
+      "web/product-theme.css:33",
+      "web/product-theme.css:34",
+      "web/product-theme.css:37",
+      "web/product-theme.css:39",
+      "web/product-theme.css:41",
+      "web/product-theme.css:45",
+      "web/product-theme.css:83"
+    ]
+  },
+  {
+    "name": "--color-glass-soft",
+    "value": "#e5efffd9",
+    "uses": [
+      "web/product-theme.css:94"
+    ]
+  },
+  {
+    "name": "--color-glass-edge",
+    "value": "#d9e7fa",
+    "uses": [
+      "web/product-theme.css:5",
+      "web/product-theme.css:6",
+      "web/product-theme.css:8",
+      "web/product-theme.css:14",
+      "web/product-theme.css:20",
+      "web/product-theme.css:23",
+      "web/product-theme.css:25",
+      "web/product-theme.css:26",
+      "web/product-theme.css:33",
+      "web/product-theme.css:34",
+      "web/product-theme.css:37",
+      "web/product-theme.css:39",
+      "web/product-theme.css:41",
+      "web/product-theme.css:43",
+      "web/product-theme.css:45",
+      "web/product-theme.css:83",
+      "web/product-theme.css:91",
+      "web/product-theme.css:94"
+    ]
+  },
+  {
+    "name": "--color-glass-shadow",
+    "value": "#345b9324",
+    "uses": [
+      "web/design-tokens.css:30"
+    ]
+  },
+  {
+    "name": "--color-glass-inset",
+    "value": "#f5f9ff",
+    "uses": [
+      "web/design-tokens.css:30"
+    ]
+  },
+  {
+    "name": "--color-ice",
+    "value": "#a9cefb",
+    "uses": [
+      "web/index.html:28"
+    ]
+  },
+  {
+    "name": "--color-ice-deep",
+    "value": "#608fdf",
+    "uses": []
+  },
+  {
+    "name": "--color-ice-sky",
+    "value": "#e7effb",
+    "uses": [
+      "web/index.html:28",
+      "web/product-theme.css:5",
+      "web/product-theme.css:104"
+    ]
+  },
+  {
+    "name": "--color-ice-mist",
+    "value": "#d9e7ff",
+    "uses": [
+      "web/index.html:28"
+    ]
+  },
+  {
+    "name": "--color-ice-lilac",
+    "value": "#b8c3f0",
+    "uses": [
+      "web/index.html:28"
+    ]
+  },
+  {
+    "name": "--color-ice-rim",
+    "value": "#79a7ee",
+    "uses": [
+      "web/index.html:28"
+    ]
+  },
+  {
+    "name": "--color-ice-aqua",
+    "value": "#c9f1fa",
+    "uses": [
+      "web/index.html:28"
+    ]
+  },
+  {
+    "name": "--color-glass-focus",
+    "value": "#89b8f8",
+    "uses": [
+      "web/product-theme.css:27"
+    ]
+  },
+  {
+    "name": "--layout-nav-wide",
+    "value": "200px",
+    "uses": [
+      "web/product-theme.css:5"
+    ]
+  },
+  {
+    "name": "--layout-nav-labelled",
+    "value": "184px",
+    "uses": [
+      "web/product-theme.css:74"
+    ]
+  },
+  {
+    "name": "--layout-nav-compact",
+    "value": "76px",
+    "uses": [
+      "web/product-theme.css:67"
+    ]
+  },
+  {
+    "name": "--radius-brand",
+    "value": "12px",
+    "uses": [
+      "web/product-theme.css:8",
+      "web/product-theme.css:11",
+      "web/product-theme.css:14"
+    ]
+  },
+  {
+    "name": "--radius-glass",
+    "value": "24px",
+    "uses": [
+      "web/product-theme.css:5",
+      "web/product-theme.css:43"
+    ]
+  },
+  {
+    "name": "--radius-glass-card",
+    "value": "18px",
+    "uses": [
+      "web/product-theme.css:23",
+      "web/product-theme.css:26",
+      "web/product-theme.css:35",
+      "web/product-theme.css:37",
+      "web/product-theme.css:39",
+      "web/product-theme.css:41",
+      "web/product-theme.css:45",
+      "web/product-theme.css:90",
+      "web/product-theme.css:96"
+    ]
+  },
+  {
+    "name": "--shadow-glass",
+    "value": "0 20px 60px var(--color-glass-shadow),inset 0 1px 0 var(--color-glass-inset)",
+    "uses": [
+      "web/product-theme.css:5",
+      "web/product-theme.css:37",
+      "web/product-theme.css:43"
+    ]
+  },
+  {
+    "name": "--gradient-glass",
+    "value": "linear-gradient(120deg,var(--color-glass-strong),var(--color-glass))",
+    "uses": []
+  },
+  {
+    "name": "--gradient-glass-control",
+    "value": "linear-gradient(145deg,var(--color-surface),var(--color-glass))",
+    "uses": [
+      "web/product-theme.css:8",
+      "web/product-theme.css:14"
+    ]
+  },
+  {
+    "name": "--color-nav",
+    "value": "#deebfba3",
+    "uses": [
+      "web/product-theme.css:6"
+    ]
+  },
+  {
+    "name": "--color-nav-layer",
+    "value": "#dfeafa80",
+    "uses": []
+  },
+  {
+    "name": "--color-nav-text",
+    "value": "#172b4d",
+    "uses": []
+  },
+  {
+    "name": "--color-nav-muted",
+    "value": "#465873",
+    "uses": []
+  },
+  {
+    "name": "--color-cyan",
+    "value": "#38d5e8",
+    "uses": [
+      "web/design-tokens.css:40"
+    ]
+  },
+  {
+    "name": "--color-glow-blue",
+    "value": "#1677ff14",
+    "uses": []
+  },
+  {
+    "name": "--color-glow-cyan",
+    "value": "#38d5e81a",
+    "uses": []
+  },
+  {
+    "name": "--gradient-brand",
+    "value": "linear-gradient(135deg,var(--color-action),var(--color-cyan))",
+    "uses": [
+      "web/product-theme.css:28"
+    ]
+  },
+  {
+    "name": "--shadow-decision",
+    "value": "0 12px 32px var(--color-shadow-md)",
+    "uses": []
+  },
+  {
+    "name": "--motion-entry",
+    "value": "380ms",
+    "uses": []
+  },
+  {
+    "name": "--motion-result",
+    "value": "240ms",
+    "uses": []
+  },
+  {
+    "name": "--color-brand",
+    "value": "#1677ff",
+    "uses": [
+      "web/design-tokens.css:117",
+      "web/style.css:42",
+      "web/style.css:137",
+      "web/visual-system.css:14",
+      "web/visual-system.css:67"
+    ]
+  },
+  {
+    "name": "--color-action",
+    "value": "#0759cf",
+    "uses": [
+      "web/app.js:927",
+      "web/core-experience.css:3",
+      "web/core-experience.css:20",
+      "web/design-tokens.css:40",
+      "web/design-tokens.css:107",
+      "web/design-tokens.css:118",
+      "web/design-tokens.css:125",
+      "web/interface-audit.css:8",
+      "web/interface-audit.css:9",
+      "web/interface-audit.css:22",
+      "web/product-theme.css:8",
+      "web/product-theme.css:12",
+      "web/product-theme.css:31",
+      "web/product-theme.css:34",
+      "web/product-theme.css:84",
+      "web/product-theme.css:94",
+      "web/secondary-pages.css:61",
+      "web/secondary-pages.css:79",
+      "web/style.css:492",
+      "web/visual-system.css:9",
+      "web/visual-system.css:20",
+      "web/visual-system.css:46",
+      "web/visual-system.css:49",
+      "web/visual-system.css:50",
+      "web/visual-system.css:78",
+      "web/visual-system.css:105",
+      "web/visual-system.css:112",
+      "web/visual-system.css:152",
+      "web/visual-system.css:164",
+      "web/visual-system.css:205",
+      "web/workbench-layout.css:38",
+      "web/workbench-layout.css:49"
+    ]
+  },
+  {
+    "name": "--color-action-hover",
+    "value": "#0647a6",
+    "uses": [
+      "web/product-theme.css:18",
+      "web/product-theme.css:19",
+      "web/product-theme.css:31",
+      "web/product-theme.css:32",
+      "web/visual-system.css:47"
+    ]
+  },
+  {
+    "name": "--color-brand-soft",
+    "value": "#e1edfc",
+    "uses": [
+      "web/core-experience.css:12",
+      "web/design-tokens.css:107",
+      "web/product-theme.css:13",
+      "web/product-theme.css:25",
+      "web/product-theme.css:34",
+      "web/product-theme.css:84",
+      "web/product-theme.css:104",
+      "web/visual-system.css:38",
+      "web/visual-system.css:49",
+      "web/visual-system.css:51",
+      "web/visual-system.css:78",
+      "web/visual-system.css:106",
+      "web/visual-system.css:112",
+      "web/visual-system.css:131",
+      "web/visual-system.css:164",
+      "web/workbench-layout.css:16",
+      "web/workbench-layout.css:32",
+      "web/workbench-layout.css:38",
+      "web/workbench-layout.css:146"
+    ]
+  },
+  {
+    "name": "--color-brand-border",
+    "value": "#bed5f6",
+    "uses": [
+      "web/core-experience.css:12",
+      "web/decision-transparency.css:18",
+      "web/product-theme.css:34",
+      "web/style.css:156",
+      "web/style.css:171",
+      "web/style.css:181",
+      "web/style.css:268",
+      "web/style.css:285",
+      "web/style.css:286",
+      "web/style.css:363",
+      "web/style.css:379",
+      "web/style.css:390",
+      "web/ui-enhancements.css:11",
+      "web/visual-system.css:20",
+      "web/visual-system.css:38",
+      "web/visual-system.css:49",
+      "web/visual-system.css:67",
+      "web/visual-system.css:105",
+      "web/visual-system.css:111",
+      "web/visual-system.css:112",
+      "web/visual-system.css:131",
+      "web/visual-system.css:141",
+      "web/workbench-layout.css:32",
+      "web/workbench-layout.css:54",
+      "web/workspace.css:55",
+      "web/workspace.css:59",
+      "web/workspace.css:86",
+      "web/workspace.css:110",
+      "web/workspace.css:118",
+      "web/workspace.css:124",
+      "web/workspace.css:127"
+    ]
+  },
+  {
+    "name": "--color-page",
+    "value": "#edf3fe",
+    "uses": [
+      "web/design-tokens.css:108",
+      "web/design-tokens.css:116",
+      "web/product-theme.css:2",
+      "web/style.css:52",
+      "web/style.css:148",
+      "web/style.css:167",
+      "web/style.css:175",
+      "web/style.css:303",
+      "web/style.css:327",
+      "web/style.css:408",
+      "web/style.css:474",
+      "web/style.css:487"
+    ]
+  },
+  {
+    "name": "--color-surface",
+    "value": "#edf4ff",
+    "uses": [
+      "web/core-experience.css:23",
+      "web/core-experience.css:32",
+      "web/core-experience.css:41",
+      "web/design-tokens.css:32",
+      "web/design-tokens.css:108",
+      "web/design-tokens.css:116",
+      "web/design-tokens.css:120",
+      "web/design-tokens.css:121",
+      "web/design-tokens.css:122",
+      "web/index.html:28",
+      "web/product-theme.css:38",
+      "web/product-theme.css:43",
+      "web/product-theme.css:94",
+      "web/product-theme.css:104",
+      "web/style.css:34",
+      "web/style.css:43",
+      "web/style.css:67",
+      "web/style.css:104",
+      "web/style.css:137",
+      "web/style.css:149",
+      "web/style.css:151",
+      "web/style.css:156",
+      "web/style.css:160",
+      "web/style.css:171",
+      "web/style.css:181",
+      "web/style.css:190",
+      "web/style.css:225",
+      "web/style.css:254",
+      "web/style.css:266",
+      "web/style.css:268",
+      "web/style.css:281",
+      "web/style.css:322",
+      "web/style.css:333",
+      "web/style.css:364",
+      "web/style.css:375",
+      "web/style.css:386",
+      "web/style.css:421",
+      "web/style.css:456",
+      "web/style.css:484",
+      "web/style.css:495",
+      "web/style.css:515",
+      "web/ui-enhancements.css:11",
+      "web/ui-enhancements.css:19",
+      "web/ui-enhancements.css:32",
+      "web/ui-enhancements.css:40",
+      "web/ui-enhancements.css:71",
+      "web/visual-system.css:20",
+      "web/visual-system.css:27",
+      "web/visual-system.css:32",
+      "web/visual-system.css:40",
+      "web/visual-system.css:48",
+      "web/visual-system.css:57",
+      "web/visual-system.css:67",
+      "web/visual-system.css:88",
+      "web/visual-system.css:105",
+      "web/visual-system.css:151",
+      "web/visual-system.css:182",
+      "web/workbench-layout.css:18",
+      "web/workbench-layout.css:24",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:50",
+      "web/workbench-layout.css:93",
+      "web/workspace.css:9",
+      "web/workspace.css:37",
+      "web/workspace.css:58",
+      "web/workspace.css:62",
+      "web/workspace.css:85",
+      "web/workspace.css:118",
+      "web/workspace.css:138",
+      "web/assets/motion/motion.css:40",
+      "web/assets/motion/motion.css:165",
+      "web/assets/motion/motion.css:167",
+      "web/assets/motion/motion.css:171"
+    ]
+  },
+  {
+    "name": "--color-surface-subtle",
+    "value": "#e3eefc",
+    "uses": [
+      "web/core-experience.css:4",
+      "web/core-experience.css:6",
+      "web/core-experience.css:39",
+      "web/core-experience.css:52",
+      "web/index.html:28",
+      "web/product-theme.css:35",
+      "web/product-theme.css:38",
+      "web/product-theme.css:40",
+      "web/product-theme.css:41",
+      "web/product-theme.css:43",
+      "web/style.css:198",
+      "web/ui-enhancements.css:107",
+      "web/visual-system.css:37",
+      "web/visual-system.css:41",
+      "web/visual-system.css:79",
+      "web/visual-system.css:97",
+      "web/visual-system.css:108",
+      "web/visual-system.css:119",
+      "web/visual-system.css:141",
+      "web/visual-system.css:155",
+      "web/visual-system.css:158",
+      "web/visual-system.css:160",
+      "web/workbench-layout.css:23",
+      "web/workbench-layout.css:28",
+      "web/workbench-layout.css:39",
+      "web/workspace.css:61",
+      "web/workspace.css:117"
+    ]
+  },
+  {
+    "name": "--color-sidebar",
+    "value": "#e1ecfa",
+    "uses": [
+      "web/style.css:328",
+      "web/style.css:329",
+      "web/style.css:488",
+      "web/ui-enhancements.css:41",
+      "web/visual-system.css:12",
+      "web/workspace.css:12",
+      "web/workspace.css:22",
+      "web/workspace.css:50",
+      "web/workspace.css:180"
+    ]
+  },
+  {
+    "name": "--color-text",
+    "value": "#172b4d",
+    "uses": [
+      "web/decision-transparency.css:24",
+      "web/design-tokens.css:109",
+      "web/design-tokens.css:116",
+      "web/design-tokens.css:119",
+      "web/design-tokens.css:121",
+      "web/design-tokens.css:122",
+      "web/design-tokens.css:125",
+      "web/product-theme.css:7",
+      "web/visual-system.css:3",
+      "web/visual-system.css:71",
+      "web/visual-system.css:100",
+      "web/visual-system.css:144",
+      "web/visual-system.css:161",
+      "web/workbench-layout.css:16",
+      "web/assets/motion/motion.css:40"
+    ]
+  },
+  {
+    "name": "--color-text-secondary",
+    "value": "#465873",
+    "uses": [
+      "web/app.js:926",
+      "web/core-experience.css:2",
+      "web/core-experience.css:34",
+      "web/core-experience.css:37",
+      "web/core-experience.css:39",
+      "web/core-experience.css:50",
+      "web/core-experience.css:53",
+      "web/core-experience.css:59",
+      "web/core-experience.css:63",
+      "web/core-experience.css:65",
+      "web/core-experience.css:68",
+      "web/core-experience.css:69",
+      "web/core-experience.css:79",
+      "web/decision-transparency.css:6",
+      "web/decision-transparency.css:7",
+      "web/decision-transparency.css:9",
+      "web/decision-transparency.css:12",
+      "web/decision-transparency.css:20",
+      "web/design-tokens.css:109",
+      "web/design-tokens.css:119",
+      "web/product-theme.css:7",
+      "web/product-theme.css:11",
+      "web/product-theme.css:13",
+      "web/product-theme.css:20",
+      "web/product-theme.css:33",
+      "web/secondary-pages.css:21",
+      "web/secondary-pages.css:47",
+      "web/secondary-pages.css:58",
+      "web/secondary-pages.css:64",
+      "web/secondary-pages.css:72",
+      "web/visual-system.css:48",
+      "web/visual-system.css:81",
+      "web/visual-system.css:98",
+      "web/visual-system.css:103",
+      "web/visual-system.css:147",
+      "web/visual-system.css:150",
+      "web/workbench-layout.css:14",
+      "web/workbench-layout.css:21",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:41"
+    ]
+  },
+  {
+    "name": "--color-text-muted",
+    "value": "#465873",
+    "uses": [
+      "web/app.js:921",
+      "web/app.js:1030",
+      "web/app.js:1031",
+      "web/app.js:1034",
+      "web/app.js:1051",
+      "web/decision-transparency.css:29",
+      "web/design-tokens.css:109",
+      "web/design-tokens.css:117",
+      "web/product-theme.css:42",
+      "web/style.css:187",
+      "web/style.css:316",
+      "web/style.css:329",
+      "web/style.css:534",
+      "web/visual-system.css:16",
+      "web/visual-system.css:60",
+      "web/visual-system.css:64",
+      "web/visual-system.css:79",
+      "web/visual-system.css:82",
+      "web/visual-system.css:84",
+      "web/visual-system.css:95",
+      "web/visual-system.css:139",
+      "web/visual-system.css:143",
+      "web/workbench-layout.css:26",
+      "web/workbench-layout.css:30",
+      "web/workbench-layout.css:56",
+      "web/workbench-layout.css:166",
+      "web/workspace.css:65",
+      "web/workspace.css:77"
+    ]
+  },
+  {
+    "name": "--color-border",
+    "value": "#ced8e5",
+    "uses": [
+      "web/core-experience.css:15",
+      "web/core-experience.css:23",
+      "web/core-experience.css:26",
+      "web/core-experience.css:32",
+      "web/core-experience.css:52",
+      "web/core-experience.css:55",
+      "web/core-experience.css:63",
+      "web/core-experience.css:67",
+      "web/design-tokens.css:110",
+      "web/design-tokens.css:120",
+      "web/design-tokens.css:123",
+      "web/product-theme.css:40",
+      "web/style.css:194",
+      "web/style.css:212",
+      "web/style.css:222",
+      "web/style.css:257",
+      "web/style.css:258",
+      "web/style.css:421",
+      "web/style.css:486",
+      "web/ui-enhancements.css:9",
+      "web/ui-enhancements.css:33",
+      "web/visual-system.css:31",
+      "web/visual-system.css:41",
+      "web/visual-system.css:48",
+      "web/visual-system.css:52",
+      "web/visual-system.css:57",
+      "web/visual-system.css:107",
+      "web/visual-system.css:130",
+      "web/visual-system.css:136",
+      "web/visual-system.css:140",
+      "web/visual-system.css:151",
+      "web/visual-system.css:154",
+      "web/visual-system.css:204",
+      "web/workbench-layout.css:24",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:50",
+      "web/workbench-layout.css:79",
+      "web/workspace.css:25",
+      "web/workspace.css:41",
+      "web/workspace.css:61",
+      "web/workspace.css:85"
+    ]
+  },
+  {
+    "name": "--color-divider",
+    "value": "#e4eaf2",
+    "uses": [
+      "web/core-experience.css:21",
+      "web/core-experience.css:29",
+      "web/core-experience.css:38",
+      "web/decision-transparency.css:4",
+      "web/decision-transparency.css:10",
+      "web/decision-transparency.css:17",
+      "web/decision-transparency.css:29",
+      "web/design-tokens.css:110",
+      "web/product-theme.css:24",
+      "web/product-theme.css:36",
+      "web/product-theme.css:43",
+      "web/secondary-pages.css:23",
+      "web/secondary-pages.css:30",
+      "web/secondary-pages.css:35",
+      "web/secondary-pages.css:46",
+      "web/secondary-pages.css:52",
+      "web/secondary-pages.css:55",
+      "web/secondary-pages.css:65",
+      "web/secondary-pages.css:66",
+      "web/style.css:138",
+      "web/style.css:199",
+      "web/visual-system.css:37",
+      "web/visual-system.css:58",
+      "web/visual-system.css:70",
+      "web/visual-system.css:80",
+      "web/visual-system.css:88",
+      "web/visual-system.css:99",
+      "web/visual-system.css:108",
+      "web/visual-system.css:116",
+      "web/visual-system.css:145",
+      "web/visual-system.css:158",
+      "web/workbench-layout.css:18",
+      "web/workbench-layout.css:23",
+      "web/workbench-layout.css:28",
+      "web/workbench-layout.css:39",
+      "web/workbench-layout.css:144",
+      "web/workbench-layout.css:164",
+      "web/workspace.css:28",
+      "web/workspace.css:29",
+      "web/workspace.css:87"
+    ]
+  },
+  {
+    "name": "--color-success",
+    "value": "#17654b",
+    "uses": [
+      "web/app.js:663",
+      "web/app.js:685",
+      "web/design-tokens.css:73",
+      "web/design-tokens.css:111",
+      "web/product-theme.css:44",
+      "web/style.css:444",
+      "web/visual-system.css:75"
+    ]
+  },
+  {
+    "name": "--color-success-soft",
+    "value": "#eaf6f0",
+    "uses": [
+      "web/design-tokens.css:111",
+      "web/product-theme.css:44",
+      "web/visual-system.css:75"
+    ]
+  },
+  {
+    "name": "--color-warning",
+    "value": "#845000",
+    "uses": [
+      "web/app.js:685",
+      "web/core-experience.css:46",
+      "web/decision-transparency.css:24",
+      "web/design-tokens.css:112",
+      "web/style.css:300",
+      "web/style.css:405",
+      "web/style.css:437",
+      "web/style.css:507",
+      "web/visual-system.css:76",
+      "web/visual-system.css:204"
+    ]
+  },
+  {
+    "name": "--color-warning-soft",
+    "value": "#fff4df",
+    "uses": [
+      "web/core-experience.css:45",
+      "web/decision-transparency.css:24",
+      "web/design-tokens.css:112",
+      "web/visual-system.css:76",
+      "web/visual-system.css:204"
+    ]
+  },
+  {
+    "name": "--color-danger",
+    "value": "#b42332",
+    "uses": [
+      "web/app.js:927",
+      "web/app.js:936",
+      "web/app.js:1035",
+      "web/app.js:1055",
+      "web/core-experience.css:8",
+      "web/core-experience.css:9",
+      "web/core-experience.css:10",
+      "web/core-experience.css:13",
+      "web/core-experience.css:15",
+      "web/core-experience.css:61",
+      "web/decision-transparency.css:19",
+      "web/decision-transparency.css:22",
+      "web/design-tokens.css:72",
+      "web/design-tokens.css:113",
+      "web/secondary-pages.css:6",
+      "web/style.css:442",
+      "web/ui-enhancements.css:9",
+      "web/ui-enhancements.css:33",
+      "web/visual-system.css:77"
+    ]
+  },
+  {
+    "name": "--color-danger-soft",
+    "value": "#fff0f1",
+    "uses": [
+      "web/core-experience.css:8",
+      "web/design-tokens.css:113",
+      "web/visual-system.css:77"
+    ]
+  },
+  {
+    "name": "--color-disabled",
+    "value": "#596b82",
+    "uses": [
+      "web/visual-system.css:52",
+      "web/visual-system.css:107"
+    ]
+  },
+  {
+    "name": "--color-disabled-bg",
+    "value": "#e4eaf2",
+    "uses": [
+      "web/visual-system.css:52",
+      "web/visual-system.css:107"
+    ]
+  },
+  {
+    "name": "--color-on-action",
+    "value": "#ffffff",
+    "uses": [
+      "web/design-tokens.css:117",
+      "web/design-tokens.css:118",
+      "web/design-tokens.css:123",
+      "web/product-theme.css:31",
+      "web/visual-system.css:14",
+      "web/visual-system.css:46"
+    ]
+  },
+  {
+    "name": "--color-transparent",
+    "value": "transparent",
+    "uses": [
+      "web/design-tokens.css:124",
+      "web/product-theme.css:10",
+      "web/product-theme.css:11",
+      "web/product-theme.css:12",
+      "web/product-theme.css:17",
+      "web/product-theme.css:21",
+      "web/product-theme.css:24",
+      "web/product-theme.css:25",
+      "web/product-theme.css:36",
+      "web/product-theme.css:52",
+      "web/style.css:176",
+      "web/visual-system.css:19",
+      "web/visual-system.css:50",
+      "web/visual-system.css:81",
+      "web/visual-system.css:113",
+      "web/visual-system.css:116",
+      "web/visual-system.css:117",
+      "web/visual-system.css:214",
+      "web/visual-system.css:215",
+      "web/workbench-layout.css:144",
+      "web/workspace.css:5",
+      "web/workspace.css:19",
+      "web/assets/motion/motion.css:44",
+      "web/assets/motion/motion.css:95",
+      "web/assets/motion/motion.css:138",
+      "web/assets/motion/motion.css:164",
+      "web/assets/motion/motion.css:166",
+      "web/assets/motion/motion.css:191",
+      "web/assets/motion/motion.css:196"
+    ]
+  },
+  {
+    "name": "--color-backdrop",
+    "value": "#172b4d66",
+    "uses": [
+      "web/style.css:45",
+      "web/style.css:449",
+      "web/style.css:459",
+      "web/style.css:515",
+      "web/style.css:521",
+      "web/visual-system.css:153",
+      "web/assets/motion/motion.css:210"
+    ]
+  },
+  {
+    "name": "--color-focus",
+    "value": "#1677ff33",
+    "uses": [
+      "web/product-theme.css:27",
+      "web/visual-system.css:42",
+      "web/visual-system.css:152",
+      "web/workbench-layout.css:49",
+      "web/workspace.css:62"
+    ]
+  },
+  {
+    "name": "--color-shadow-sm",
+    "value": "#172b4d0a",
+    "uses": [
+      "web/design-tokens.css:100"
+    ]
+  },
+  {
+    "name": "--color-shadow-md",
+    "value": "#172b4d14",
+    "uses": [
+      "web/design-tokens.css:7",
+      "web/design-tokens.css:41",
+      "web/design-tokens.css:101",
+      "web/style.css:70",
+      "web/style.css:84",
+      "web/style.css:87",
+      "web/style.css:89",
+      "web/style.css:181",
+      "web/style.css:285",
+      "web/style.css:286",
+      "web/style.css:287",
+      "web/style.css:349",
+      "web/style.css:424",
+      "web/style.css:518",
+      "web/workspace.css:131",
+      "web/assets/motion/motion.css:166"
+    ]
+  },
+  {
+    "name": "--color-rise",
+    "value": "var(--color-danger)",
+    "uses": [
+      "web/visual-system.css:166"
+    ]
+  },
+  {
+    "name": "--color-fall",
+    "value": "var(--color-success)",
+    "uses": [
+      "web/visual-system.css:166"
+    ]
+  },
+  {
+    "name": "--font-family",
+    "value": "\"Microsoft YaHei UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+    "uses": [
+      "web/core-experience.css:24",
+      "web/design-tokens.css:115",
+      "web/visual-system.css:2",
+      "web/visual-system.css:6"
+    ]
+  },
+  {
+    "name": "--font-size-hidden",
+    "value": "0",
+    "uses": [
+      "web/workbench-layout.css:78",
+      "web/workspace.css:223"
+    ]
+  },
+  {
+    "name": "--font-size-12",
+    "value": "12px",
+    "uses": [
+      "web/app.js:687",
+      "web/app.js:921",
+      "web/app.js:926",
+      "web/app.js:1030",
+      "web/app.js:1031",
+      "web/app.js:1034",
+      "web/app.js:1051",
+      "web/app.js:1054",
+      "web/product-theme.css:7",
+      "web/product-theme.css:13",
+      "web/product-theme.css:20",
+      "web/product-theme.css:71",
+      "web/product-theme.css:91",
+      "web/product-theme.css:93",
+      "web/style.css:48",
+      "web/style.css:59",
+      "web/style.css:76",
+      "web/style.css:117",
+      "web/style.css:118",
+      "web/style.css:135",
+      "web/style.css:157",
+      "web/style.css:166",
+      "web/style.css:203",
+      "web/style.css:207",
+      "web/style.css:210",
+      "web/style.css:212",
+      "web/style.css:242",
+      "web/style.css:255",
+      "web/style.css:262",
+      "web/style.css:291",
+      "web/style.css:292",
+      "web/style.css:294",
+      "web/style.css:297",
+      "web/style.css:306",
+      "web/style.css:308",
+      "web/style.css:310",
+      "web/style.css:314",
+      "web/style.css:315",
+      "web/style.css:316",
+      "web/style.css:323",
+      "web/style.css:334",
+      "web/style.css:341",
+      "web/style.css:345",
+      "web/style.css:351",
+      "web/style.css:359",
+      "web/style.css:371",
+      "web/style.css:376",
+      "web/style.css:392",
+      "web/style.css:394",
+      "web/style.css:397",
+      "web/style.css:401",
+      "web/style.css:425",
+      "web/style.css:426",
+      "web/style.css:430",
+      "web/style.css:439",
+      "web/style.css:468",
+      "web/style.css:497",
+      "web/style.css:503",
+      "web/style.css:509",
+      "web/style.css:517",
+      "web/style.css:545",
+      "web/ui-enhancements.css:4",
+      "web/ui-enhancements.css:6",
+      "web/ui-enhancements.css:7",
+      "web/ui-enhancements.css:18",
+      "web/ui-enhancements.css:24",
+      "web/ui-enhancements.css:36",
+      "web/ui-enhancements.css:41",
+      "web/ui-enhancements.css:47",
+      "web/ui-enhancements.css:58",
+      "web/ui-enhancements.css:89",
+      "web/ui-enhancements.css:90",
+      "web/ui-enhancements.css:94",
+      "web/visual-system.css:16",
+      "web/visual-system.css:17",
+      "web/visual-system.css:29",
+      "web/visual-system.css:34",
+      "web/visual-system.css:44",
+      "web/visual-system.css:56",
+      "web/visual-system.css:60",
+      "web/visual-system.css:64",
+      "web/visual-system.css:74",
+      "web/visual-system.css:80",
+      "web/visual-system.css:82",
+      "web/visual-system.css:84",
+      "web/visual-system.css:95",
+      "web/visual-system.css:98",
+      "web/visual-system.css:103",
+      "web/visual-system.css:112",
+      "web/visual-system.css:115",
+      "web/visual-system.css:119",
+      "web/visual-system.css:129",
+      "web/visual-system.css:133",
+      "web/visual-system.css:139",
+      "web/visual-system.css:143",
+      "web/visual-system.css:150",
+      "web/visual-system.css:164",
+      "web/visual-system.css:185",
+      "web/workbench-layout.css:76",
+      "web/workspace.css:16",
+      "web/workspace.css:17",
+      "web/workspace.css:19",
+      "web/workspace.css:25",
+      "web/workspace.css:26",
+      "web/workspace.css:27",
+      "web/workspace.css:29",
+      "web/workspace.css:30",
+      "web/workspace.css:31",
+      "web/workspace.css:34",
+      "web/workspace.css:37",
+      "web/workspace.css:44",
+      "web/workspace.css:45",
+      "web/workspace.css:48",
+      "web/workspace.css:51",
+      "web/workspace.css:55",
+      "web/workspace.css:58",
+      "web/workspace.css:60",
+      "web/workspace.css:63",
+      "web/workspace.css:68",
+      "web/workspace.css:71",
+      "web/workspace.css:74",
+      "web/workspace.css:78",
+      "web/workspace.css:79",
+      "web/workspace.css:80",
+      "web/workspace.css:83",
+      "web/workspace.css:90",
+      "web/workspace.css:91",
+      "web/workspace.css:93",
+      "web/workspace.css:97",
+      "web/workspace.css:102",
+      "web/workspace.css:106",
+      "web/workspace.css:122",
+      "web/workspace.css:130",
+      "web/workspace.css:153",
+      "web/workspace.css:175",
+      "web/workspace.css:178",
+      "web/workspace.css:182",
+      "web/workspace.css:184",
+      "web/workspace.css:200",
+      "web/workspace.css:202",
+      "web/workspace.css:203",
+      "web/workspace.css:208",
+      "web/workspace.css:225"
+    ]
+  },
+  {
+    "name": "--font-size-14",
+    "value": "14px",
+    "uses": [
+      "web/app.js:1029",
+      "web/app.js:1050",
+      "web/core-experience.css:2",
+      "web/core-experience.css:12",
+      "web/core-experience.css:14",
+      "web/core-experience.css:19",
+      "web/core-experience.css:23",
+      "web/core-experience.css:25",
+      "web/core-experience.css:27",
+      "web/core-experience.css:34",
+      "web/core-experience.css:36",
+      "web/core-experience.css:37",
+      "web/core-experience.css:46",
+      "web/core-experience.css:47",
+      "web/core-experience.css:53",
+      "web/core-experience.css:55",
+      "web/core-experience.css:63",
+      "web/core-experience.css:65",
+      "web/core-experience.css:66",
+      "web/core-experience.css:68",
+      "web/core-experience.css:69",
+      "web/core-experience.css:70",
+      "web/core-experience.css:79",
+      "web/core-experience.css:86",
+      "web/decision-transparency.css:2",
+      "web/decision-transparency.css:4",
+      "web/decision-transparency.css:5",
+      "web/decision-transparency.css:7",
+      "web/decision-transparency.css:9",
+      "web/decision-transparency.css:11",
+      "web/decision-transparency.css:14",
+      "web/decision-transparency.css:21",
+      "web/decision-transparency.css:24",
+      "web/decision-transparency.css:26",
+      "web/decision-transparency.css:29",
+      "web/decision-transparency.css:37",
+      "web/interface-audit.css:7",
+      "web/interface-audit.css:23",
+      "web/product-theme.css:11",
+      "web/product-theme.css:15",
+      "web/product-theme.css:18",
+      "web/product-theme.css:92",
+      "web/product-theme.css:93",
+      "web/secondary-pages.css:10",
+      "web/secondary-pages.css:13",
+      "web/secondary-pages.css:21",
+      "web/secondary-pages.css:27",
+      "web/secondary-pages.css:28",
+      "web/secondary-pages.css:41",
+      "web/secondary-pages.css:47",
+      "web/secondary-pages.css:51",
+      "web/secondary-pages.css:58",
+      "web/secondary-pages.css:64",
+      "web/secondary-pages.css:69",
+      "web/secondary-pages.css:72",
+      "web/secondary-pages.css:74",
+      "web/secondary-pages.css:79",
+      "web/style.css:15",
+      "web/style.css:143",
+      "web/style.css:185",
+      "web/style.css:236",
+      "web/style.css:256",
+      "web/style.css:266",
+      "web/style.css:293",
+      "web/style.css:393",
+      "web/style.css:482",
+      "web/ui-enhancements.css:2",
+      "web/ui-enhancements.css:3",
+      "web/ui-enhancements.css:5",
+      "web/ui-enhancements.css:13",
+      "web/ui-enhancements.css:16",
+      "web/ui-enhancements.css:33",
+      "web/ui-enhancements.css:44",
+      "web/visual-system.css:2",
+      "web/visual-system.css:19",
+      "web/visual-system.css:28",
+      "web/visual-system.css:36",
+      "web/visual-system.css:43",
+      "web/visual-system.css:45",
+      "web/visual-system.css:69",
+      "web/visual-system.css:85",
+      "web/visual-system.css:96",
+      "web/visual-system.css:101",
+      "web/visual-system.css:114",
+      "web/visual-system.css:118",
+      "web/visual-system.css:120",
+      "web/visual-system.css:128",
+      "web/visual-system.css:138",
+      "web/visual-system.css:147",
+      "web/visual-system.css:151",
+      "web/visual-system.css:162",
+      "web/visual-system.css:194",
+      "web/visual-system.css:199",
+      "web/workbench-layout.css:13",
+      "web/workbench-layout.css:19",
+      "web/workbench-layout.css:21",
+      "web/workbench-layout.css:25",
+      "web/workbench-layout.css:29",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:39",
+      "web/workbench-layout.css:40",
+      "web/workbench-layout.css:41",
+      "web/workbench-layout.css:52",
+      "web/workbench-layout.css:55",
+      "web/workbench-layout.css:56",
+      "web/workbench-layout.css:57",
+      "web/workbench-layout.css:96",
+      "web/workbench-layout.css:100",
+      "web/workbench-layout.css:105",
+      "web/workbench-layout.css:106",
+      "web/workbench-layout.css:108",
+      "web/workbench-layout.css:113",
+      "web/workbench-layout.css:126",
+      "web/workbench-layout.css:135",
+      "web/workbench-layout.css:139",
+      "web/workbench-layout.css:153",
+      "web/workbench-layout.css:155",
+      "web/workbench-layout.css:166",
+      "web/workspace.css:3",
+      "web/workspace.css:43",
+      "web/workspace.css:82",
+      "web/workspace.css:100",
+      "web/workspace.css:136"
+    ]
+  },
+  {
+    "name": "--font-size-16",
+    "value": "16px",
+    "uses": [
+      "web/core-experience.css:33",
+      "web/secondary-pages.css:9",
+      "web/secondary-pages.css:24",
+      "web/secondary-pages.css:38",
+      "web/secondary-pages.css:42",
+      "web/secondary-pages.css:50",
+      "web/secondary-pages.css:56",
+      "web/secondary-pages.css:63",
+      "web/secondary-pages.css:68",
+      "web/style.css:43",
+      "web/style.css:47",
+      "web/style.css:396",
+      "web/style.css:467",
+      "web/style.css:471",
+      "web/visual-system.css:5",
+      "web/visual-system.css:33",
+      "web/visual-system.css:59",
+      "web/visual-system.css:94",
+      "web/visual-system.css:109",
+      "web/visual-system.css:126",
+      "web/visual-system.css:132",
+      "web/visual-system.css:142",
+      "web/workbench-layout.css:10",
+      "web/workbench-layout.css:34",
+      "web/workbench-layout.css:79",
+      "web/workspace.css:96",
+      "web/workspace.css:172",
+      "web/workspace.css:195",
+      "web/workspace.css:220"
+    ]
+  },
+  {
+    "name": "--font-size-18",
+    "value": "18px",
+    "uses": [
+      "web/product-theme.css:7",
+      "web/product-theme.css:91",
+      "web/secondary-pages.css:49",
+      "web/secondary-pages.css:71",
+      "web/secondary-pages.css:93",
+      "web/style.css:309",
+      "web/style.css:370",
+      "web/style.css:433",
+      "web/style.css:502",
+      "web/ui-enhancements.css:12",
+      "web/visual-system.css:5",
+      "web/visual-system.css:63",
+      "web/visual-system.css:156",
+      "web/visual-system.css:170",
+      "web/visual-system.css:175",
+      "web/visual-system.css:183",
+      "web/visual-system.css:184",
+      "web/visual-system.css:196",
+      "web/workbench-layout.css:12",
+      "web/workbench-layout.css:96",
+      "web/workbench-layout.css:97",
+      "web/workbench-layout.css:128",
+      "web/workspace.css:14",
+      "web/workspace.css:15",
+      "web/workspace.css:92",
+      "web/workspace.css:152",
+      "web/workspace.css:173"
+    ]
+  },
+  {
+    "name": "--font-size-24",
+    "value": "24px",
+    "uses": [
+      "web/product-theme.css:8",
+      "web/product-theme.css:45",
+      "web/secondary-pages.css:48",
+      "web/style.css:358",
+      "web/visual-system.css:4",
+      "web/visual-system.css:14",
+      "web/visual-system.css:15",
+      "web/visual-system.css:68",
+      "web/visual-system.css:100",
+      "web/visual-system.css:137",
+      "web/visual-system.css:144",
+      "web/visual-system.css:161",
+      "web/visual-system.css:163",
+      "web/visual-system.css:190",
+      "web/visual-system.css:193",
+      "web/visual-system.css:196",
+      "web/workbench-layout.css:51",
+      "web/workbench-layout.css:131",
+      "web/workspace.css:114",
+      "web/workspace.css:121",
+      "web/workspace.css:129",
+      "web/workspace.css:159",
+      "web/workspace.css:198",
+      "web/workspace.css:207"
+    ]
+  },
+  {
+    "name": "--font-size-32",
+    "value": "32px",
+    "uses": [
+      "web/style.css:499",
+      "web/ui-enhancements.css:15",
+      "web/ui-enhancements.css:97",
+      "web/visual-system.css:4",
+      "web/visual-system.css:71",
+      "web/visual-system.css:123",
+      "web/workspace.css:73"
+    ]
+  },
+  {
+    "name": "--font-weight-regular",
+    "value": "400",
+    "uses": [
+      "web/app.js:1034",
+      "web/core-experience.css:34",
+      "web/core-experience.css:43",
+      "web/core-experience.css:47",
+      "web/decision-transparency.css:12",
+      "web/style.css:242",
+      "web/style.css:257",
+      "web/style.css:258",
+      "web/ui-enhancements.css:47",
+      "web/visual-system.css:2",
+      "web/workbench-layout.css:30",
+      "web/workbench-layout.css:166",
+      "web/workspace.css:78"
+    ]
+  },
+  {
+    "name": "--font-weight-medium",
+    "value": "500",
+    "uses": [
+      "web/core-experience.css:20",
+      "web/core-experience.css:39",
+      "web/core-experience.css:46",
+      "web/core-experience.css:49",
+      "web/decision-transparency.css:2",
+      "web/decision-transparency.css:5",
+      "web/decision-transparency.css:11",
+      "web/decision-transparency.css:22",
+      "web/secondary-pages.css:50",
+      "web/style.css:61",
+      "web/style.css:79",
+      "web/style.css:157",
+      "web/style.css:204",
+      "web/style.css:298",
+      "web/style.css:343",
+      "web/style.css:502",
+      "web/visual-system.css:45",
+      "web/visual-system.css:74",
+      "web/visual-system.css:85",
+      "web/visual-system.css:114",
+      "web/visual-system.css:150",
+      "web/workbench-layout.css:31",
+      "web/workbench-layout.css:55",
+      "web/workspace.css:26",
+      "web/workspace.css:30",
+      "web/workspace.css:36",
+      "web/workspace.css:73",
+      "web/workspace.css:79",
+      "web/workspace.css:82",
+      "web/workspace.css:90",
+      "web/workspace.css:96",
+      "web/workspace.css:114",
+      "web/workspace.css:121",
+      "web/workspace.css:136"
+    ]
+  },
+  {
+    "name": "--font-weight-semibold",
+    "value": "600",
+    "uses": [
+      "web/app.js:921",
+      "web/app.js:1029",
+      "web/app.js:1034",
+      "web/app.js:1050",
+      "web/app.js:1054",
+      "web/decision-transparency.css:16",
+      "web/design-tokens.css:129",
+      "web/secondary-pages.css:24",
+      "web/secondary-pages.css:48",
+      "web/style.css:43",
+      "web/style.css:47",
+      "web/style.css:69",
+      "web/style.css:117",
+      "web/style.css:135",
+      "web/style.css:150",
+      "web/style.css:211",
+      "web/style.css:236",
+      "web/style.css:256",
+      "web/style.css:291",
+      "web/style.css:293",
+      "web/style.css:310",
+      "web/style.css:323",
+      "web/style.css:334",
+      "web/style.css:350",
+      "web/style.css:370",
+      "web/style.css:393",
+      "web/style.css:396",
+      "web/style.css:401",
+      "web/style.css:432",
+      "web/style.css:467",
+      "web/style.css:482",
+      "web/style.css:499",
+      "web/ui-enhancements.css:15",
+      "web/ui-enhancements.css:48",
+      "web/visual-system.css:33",
+      "web/visual-system.css:59",
+      "web/visual-system.css:63",
+      "web/visual-system.css:94",
+      "web/visual-system.css:123",
+      "web/visual-system.css:142",
+      "web/visual-system.css:144",
+      "web/workbench-layout.css:38",
+      "web/workspace.css:15",
+      "web/workspace.css:22",
+      "web/workspace.css:43"
+    ]
+  },
+  {
+    "name": "--font-weight-bold",
+    "value": "700",
+    "uses": [
+      "web/style.css:309",
+      "web/visual-system.css:15",
+      "web/visual-system.css:71"
+    ]
+  },
+  {
+    "name": "--line-height-body",
+    "value": "1.65",
+    "uses": [
+      "web/core-experience.css:27",
+      "web/decision-transparency.css:7",
+      "web/decision-transparency.css:24",
+      "web/interface-audit.css:23",
+      "web/secondary-pages.css:9",
+      "web/secondary-pages.css:10",
+      "web/secondary-pages.css:51",
+      "web/secondary-pages.css:58",
+      "web/secondary-pages.css:69",
+      "web/visual-system.css:2",
+      "web/visual-system.css:34",
+      "web/visual-system.css:60",
+      "web/visual-system.css:69",
+      "web/visual-system.css:85",
+      "web/visual-system.css:95",
+      "web/visual-system.css:162",
+      "web/visual-system.css:208"
+    ]
+  },
+  {
+    "name": "--line-height-heading",
+    "value": "1.3",
+    "uses": [
+      "web/secondary-pages.css:48",
+      "web/visual-system.css:3",
+      "web/workbench-layout.css:12"
+    ]
+  },
+  {
+    "name": "--space-1",
+    "value": "4px",
+    "uses": [
+      "web/core-experience.css:62",
+      "web/core-experience.css:70",
+      "web/decision-transparency.css:2",
+      "web/decision-transparency.css:3",
+      "web/decision-transparency.css:9",
+      "web/decision-transparency.css:20",
+      "web/decision-transparency.css:26",
+      "web/decision-transparency.css:34",
+      "web/interface-audit.css:9",
+      "web/interface-audit.css:22",
+      "web/product-theme.css:75",
+      "web/product-theme.css:92",
+      "web/product-theme.css:93",
+      "web/product-theme.css:95",
+      "web/visual-system.css:74",
+      "web/visual-system.css:101",
+      "web/visual-system.css:185",
+      "web/workbench-layout.css:9",
+      "web/workbench-layout.css:27",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:42",
+      "web/workbench-layout.css:54",
+      "web/workbench-layout.css:76",
+      "web/workbench-layout.css:99",
+      "web/workbench-layout.css:103",
+      "web/workbench-layout.css:106",
+      "web/workbench-layout.css:119",
+      "web/workbench-layout.css:122",
+      "web/workbench-layout.css:123",
+      "web/workbench-layout.css:128",
+      "web/workbench-layout.css:129"
+    ]
+  },
+  {
+    "name": "--space-2",
+    "value": "8px",
+    "uses": [
+      "web/core-experience.css:2",
+      "web/core-experience.css:15",
+      "web/core-experience.css:19",
+      "web/core-experience.css:26",
+      "web/core-experience.css:28",
+      "web/core-experience.css:33",
+      "web/core-experience.css:37",
+      "web/core-experience.css:38",
+      "web/core-experience.css:44",
+      "web/core-experience.css:47",
+      "web/core-experience.css:53",
+      "web/core-experience.css:57",
+      "web/core-experience.css:60",
+      "web/core-experience.css:62",
+      "web/core-experience.css:63",
+      "web/core-experience.css:64",
+      "web/core-experience.css:68",
+      "web/decision-transparency.css:4",
+      "web/decision-transparency.css:8",
+      "web/decision-transparency.css:11",
+      "web/decision-transparency.css:13",
+      "web/decision-transparency.css:17",
+      "web/decision-transparency.css:23",
+      "web/decision-transparency.css:24",
+      "web/decision-transparency.css:26",
+      "web/decision-transparency.css:27",
+      "web/decision-transparency.css:28",
+      "web/decision-transparency.css:29",
+      "web/decision-transparency.css:31",
+      "web/decision-transparency.css:34",
+      "web/decision-transparency.css:38",
+      "web/design-tokens.css:124",
+      "web/product-theme.css:7",
+      "web/product-theme.css:10",
+      "web/product-theme.css:15",
+      "web/product-theme.css:17",
+      "web/product-theme.css:18",
+      "web/product-theme.css:38",
+      "web/product-theme.css:44",
+      "web/product-theme.css:71",
+      "web/product-theme.css:75",
+      "web/product-theme.css:82",
+      "web/product-theme.css:83",
+      "web/product-theme.css:90",
+      "web/product-theme.css:91",
+      "web/product-theme.css:92",
+      "web/product-theme.css:93",
+      "web/product-theme.css:94",
+      "web/product-theme.css:95",
+      "web/product-theme.css:96",
+      "web/product-theme.css:99",
+      "web/secondary-pages.css:9",
+      "web/secondary-pages.css:11",
+      "web/secondary-pages.css:25",
+      "web/secondary-pages.css:30",
+      "web/secondary-pages.css:32",
+      "web/secondary-pages.css:34",
+      "web/secondary-pages.css:45",
+      "web/secondary-pages.css:48",
+      "web/secondary-pages.css:50",
+      "web/secondary-pages.css:68",
+      "web/secondary-pages.css:70",
+      "web/secondary-pages.css:89",
+      "web/visual-system.css:13",
+      "web/visual-system.css:18",
+      "web/visual-system.css:23",
+      "web/visual-system.css:26",
+      "web/visual-system.css:29",
+      "web/visual-system.css:50",
+      "web/visual-system.css:55",
+      "web/visual-system.css:68",
+      "web/visual-system.css:73",
+      "web/visual-system.css:74",
+      "web/visual-system.css:92",
+      "web/visual-system.css:96",
+      "web/visual-system.css:99",
+      "web/visual-system.css:102",
+      "web/visual-system.css:104",
+      "web/visual-system.css:122",
+      "web/visual-system.css:137",
+      "web/visual-system.css:171",
+      "web/visual-system.css:176",
+      "web/visual-system.css:185",
+      "web/visual-system.css:187",
+      "web/visual-system.css:188",
+      "web/visual-system.css:189",
+      "web/visual-system.css:191",
+      "web/visual-system.css:194",
+      "web/workbench-layout.css:12",
+      "web/workbench-layout.css:13",
+      "web/workbench-layout.css:16",
+      "web/workbench-layout.css:20",
+      "web/workbench-layout.css:21",
+      "web/workbench-layout.css:22",
+      "web/workbench-layout.css:25",
+      "web/workbench-layout.css:28",
+      "web/workbench-layout.css:36",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:41",
+      "web/workbench-layout.css:68",
+      "web/workbench-layout.css:78",
+      "web/workbench-layout.css:86",
+      "web/workbench-layout.css:93",
+      "web/workbench-layout.css:94",
+      "web/workbench-layout.css:95",
+      "web/workbench-layout.css:99",
+      "web/workbench-layout.css:100",
+      "web/workbench-layout.css:104",
+      "web/workbench-layout.css:106",
+      "web/workbench-layout.css:107",
+      "web/workbench-layout.css:110",
+      "web/workbench-layout.css:116",
+      "web/workbench-layout.css:118",
+      "web/workbench-layout.css:121",
+      "web/workbench-layout.css:124",
+      "web/workbench-layout.css:128",
+      "web/workbench-layout.css:130",
+      "web/workbench-layout.css:132",
+      "web/workbench-layout.css:133",
+      "web/workbench-layout.css:165"
+    ]
+  },
+  {
+    "name": "--space-3",
+    "value": "12px",
+    "uses": [
+      "web/core-experience.css:12",
+      "web/core-experience.css:14",
+      "web/core-experience.css:15",
+      "web/core-experience.css:21",
+      "web/core-experience.css:23",
+      "web/core-experience.css:28",
+      "web/core-experience.css:37",
+      "web/core-experience.css:41",
+      "web/core-experience.css:42",
+      "web/core-experience.css:52",
+      "web/core-experience.css:58",
+      "web/core-experience.css:72",
+      "web/core-experience.css:81",
+      "web/decision-transparency.css:4",
+      "web/decision-transparency.css:9",
+      "web/decision-transparency.css:10",
+      "web/decision-transparency.css:14",
+      "web/decision-transparency.css:24",
+      "web/decision-transparency.css:26",
+      "web/decision-transparency.css:29",
+      "web/product-theme.css:6",
+      "web/product-theme.css:7",
+      "web/product-theme.css:11",
+      "web/product-theme.css:17",
+      "web/product-theme.css:22",
+      "web/product-theme.css:26",
+      "web/product-theme.css:36",
+      "web/product-theme.css:38",
+      "web/product-theme.css:44",
+      "web/product-theme.css:70",
+      "web/product-theme.css:75",
+      "web/product-theme.css:76",
+      "web/product-theme.css:77",
+      "web/product-theme.css:82",
+      "web/product-theme.css:91",
+      "web/product-theme.css:95",
+      "web/secondary-pages.css:3",
+      "web/secondary-pages.css:24",
+      "web/secondary-pages.css:26",
+      "web/secondary-pages.css:31",
+      "web/secondary-pages.css:36",
+      "web/secondary-pages.css:56",
+      "web/secondary-pages.css:57",
+      "web/secondary-pages.css:60",
+      "web/secondary-pages.css:77",
+      "web/secondary-pages.css:80",
+      "web/secondary-pages.css:98",
+      "web/visual-system.css:13",
+      "web/visual-system.css:17",
+      "web/visual-system.css:19",
+      "web/visual-system.css:29",
+      "web/visual-system.css:36",
+      "web/visual-system.css:41",
+      "web/visual-system.css:55",
+      "web/visual-system.css:62",
+      "web/visual-system.css:80",
+      "web/visual-system.css:92",
+      "web/visual-system.css:97",
+      "web/visual-system.css:105",
+      "web/visual-system.css:111",
+      "web/visual-system.css:127",
+      "web/visual-system.css:151",
+      "web/visual-system.css:158",
+      "web/visual-system.css:170",
+      "web/visual-system.css:176",
+      "web/visual-system.css:182",
+      "web/visual-system.css:187",
+      "web/visual-system.css:188",
+      "web/visual-system.css:189",
+      "web/visual-system.css:195",
+      "web/visual-system.css:199",
+      "web/visual-system.css:200",
+      "web/workbench-layout.css:7",
+      "web/workbench-layout.css:8",
+      "web/workbench-layout.css:12",
+      "web/workbench-layout.css:15",
+      "web/workbench-layout.css:16",
+      "web/workbench-layout.css:17",
+      "web/workbench-layout.css:18",
+      "web/workbench-layout.css:24",
+      "web/workbench-layout.css:36",
+      "web/workbench-layout.css:39",
+      "web/workbench-layout.css:43",
+      "web/workbench-layout.css:54",
+      "web/workbench-layout.css:73",
+      "web/workbench-layout.css:77",
+      "web/workbench-layout.css:83",
+      "web/workbench-layout.css:93",
+      "web/workbench-layout.css:103",
+      "web/workbench-layout.css:107",
+      "web/workbench-layout.css:110",
+      "web/workbench-layout.css:114",
+      "web/workbench-layout.css:115",
+      "web/workbench-layout.css:116",
+      "web/workbench-layout.css:127",
+      "web/workbench-layout.css:134",
+      "web/workbench-layout.css:140",
+      "web/workbench-layout.css:164"
+    ]
+  },
+  {
+    "name": "--space-4",
+    "value": "16px",
+    "uses": [
+      "web/core-experience.css:31",
+      "web/core-experience.css:32",
+      "web/core-experience.css:52",
+      "web/core-experience.css:55",
+      "web/core-experience.css:64",
+      "web/core-experience.css:67",
+      "web/decision-transparency.css:9",
+      "web/decision-transparency.css:29",
+      "web/interface-audit.css:4",
+      "web/interface-audit.css:17",
+      "web/interface-audit.css:21",
+      "web/interface-audit.css:34",
+      "web/product-theme.css:38",
+      "web/product-theme.css:42",
+      "web/product-theme.css:83",
+      "web/product-theme.css:95",
+      "web/secondary-pages.css:4",
+      "web/secondary-pages.css:7",
+      "web/secondary-pages.css:35",
+      "web/secondary-pages.css:43",
+      "web/secondary-pages.css:46",
+      "web/secondary-pages.css:50",
+      "web/secondary-pages.css:54",
+      "web/secondary-pages.css:55",
+      "web/secondary-pages.css:59",
+      "web/secondary-pages.css:60",
+      "web/secondary-pages.css:66",
+      "web/secondary-pages.css:76",
+      "web/secondary-pages.css:82",
+      "web/secondary-pages.css:87",
+      "web/secondary-pages.css:97",
+      "web/visual-system.css:12",
+      "web/visual-system.css:26",
+      "web/visual-system.css:36",
+      "web/visual-system.css:40",
+      "web/visual-system.css:58",
+      "web/visual-system.css:65",
+      "web/visual-system.css:68",
+      "web/visual-system.css:70",
+      "web/visual-system.css:72",
+      "web/visual-system.css:83",
+      "web/visual-system.css:110",
+      "web/visual-system.css:118",
+      "web/visual-system.css:124",
+      "web/visual-system.css:130",
+      "web/visual-system.css:145",
+      "web/visual-system.css:148",
+      "web/visual-system.css:158",
+      "web/visual-system.css:160",
+      "web/visual-system.css:169",
+      "web/visual-system.css:178",
+      "web/visual-system.css:190",
+      "web/visual-system.css:191",
+      "web/visual-system.css:193",
+      "web/visual-system.css:195",
+      "web/visual-system.css:196",
+      "web/visual-system.css:197",
+      "web/workbench-layout.css:18",
+      "web/workbench-layout.css:39",
+      "web/workbench-layout.css:53",
+      "web/workbench-layout.css:68",
+      "web/workbench-layout.css:80",
+      "web/workbench-layout.css:88",
+      "web/workbench-layout.css:89",
+      "web/workbench-layout.css:136",
+      "web/workbench-layout.css:137"
+    ]
+  },
+  {
+    "name": "--space-5",
+    "value": "20px",
+    "uses": [
+      "web/product-theme.css:3",
+      "web/product-theme.css:22",
+      "web/product-theme.css:37",
+      "web/product-theme.css:44",
+      "web/product-theme.css:64",
+      "web/product-theme.css:75",
+      "web/secondary-pages.css:7",
+      "web/secondary-pages.css:22",
+      "web/secondary-pages.css:23",
+      "web/secondary-pages.css:33",
+      "web/secondary-pages.css:37",
+      "web/secondary-pages.css:40",
+      "web/secondary-pages.css:43",
+      "web/secondary-pages.css:52",
+      "web/secondary-pages.css:55",
+      "web/secondary-pages.css:58",
+      "web/secondary-pages.css:60",
+      "web/secondary-pages.css:66",
+      "web/visual-system.css:32",
+      "web/visual-system.css:35",
+      "web/visual-system.css:58",
+      "web/visual-system.css:61",
+      "web/visual-system.css:88",
+      "web/visual-system.css:108",
+      "web/visual-system.css:111",
+      "web/visual-system.css:118",
+      "web/visual-system.css:127",
+      "web/visual-system.css:136",
+      "web/visual-system.css:140",
+      "web/visual-system.css:145",
+      "web/visual-system.css:155",
+      "web/visual-system.css:169",
+      "web/visual-system.css:177",
+      "web/visual-system.css:178",
+      "web/workbench-layout.css:4",
+      "web/workbench-layout.css:11"
+    ]
+  },
+  {
+    "name": "--space-6",
+    "value": "24px",
+    "uses": [
+      "web/product-theme.css:6",
+      "web/product-theme.css:17",
+      "web/product-theme.css:45",
+      "web/product-theme.css:64",
+      "web/product-theme.css:75",
+      "web/secondary-pages.css:73",
+      "web/visual-system.css:12",
+      "web/visual-system.css:23",
+      "web/visual-system.css:30",
+      "web/visual-system.css:35",
+      "web/visual-system.css:67",
+      "web/visual-system.css:83",
+      "web/visual-system.css:88",
+      "web/visual-system.css:111",
+      "web/visual-system.css:122",
+      "web/visual-system.css:127",
+      "web/visual-system.css:136",
+      "web/visual-system.css:146",
+      "web/visual-system.css:155",
+      "web/visual-system.css:157",
+      "web/visual-system.css:158",
+      "web/workbench-layout.css:4",
+      "web/workbench-layout.css:50",
+      "web/workbench-layout.css:53"
+    ]
+  },
+  {
+    "name": "--space-8",
+    "value": "32px",
+    "uses": [
+      "web/visual-system.css:12",
+      "web/visual-system.css:27",
+      "web/visual-system.css:30",
+      "web/visual-system.css:135",
+      "web/workbench-layout.css:72"
+    ]
+  },
+  {
+    "name": "--space-10",
+    "value": "40px",
+    "uses": [
+      "web/visual-system.css:17"
+    ]
+  },
+  {
+    "name": "--space-12",
+    "value": "48px",
+    "uses": [
+      "web/visual-system.css:146"
+    ]
+  },
+  {
+    "name": "--radius-control",
+    "value": "8px",
+    "uses": [
+      "web/core-experience.css:12",
+      "web/core-experience.css:23",
+      "web/core-experience.css:29",
+      "web/design-tokens.css:124",
+      "web/product-theme.css:38",
+      "web/product-theme.css:40",
+      "web/product-theme.css:91",
+      "web/style.css:41",
+      "web/style.css:105",
+      "web/style.css:134",
+      "web/style.css:142",
+      "web/style.css:177",
+      "web/style.css:190",
+      "web/style.css:199",
+      "web/style.css:222",
+      "web/style.css:238",
+      "web/style.css:250",
+      "web/style.css:265",
+      "web/style.css:279",
+      "web/style.css:297",
+      "web/style.css:321",
+      "web/style.css:374",
+      "web/style.css:387",
+      "web/style.css:402",
+      "web/style.css:438",
+      "web/style.css:456",
+      "web/style.css:470",
+      "web/style.css:481",
+      "web/style.css:493",
+      "web/style.css:508",
+      "web/style.css:516",
+      "web/ui-enhancements.css:19",
+      "web/ui-enhancements.css:33",
+      "web/ui-enhancements.css:40",
+      "web/ui-enhancements.css:41",
+      "web/ui-enhancements.css:71",
+      "web/visual-system.css:14",
+      "web/visual-system.css:19",
+      "web/visual-system.css:29",
+      "web/visual-system.css:36",
+      "web/visual-system.css:39",
+      "web/visual-system.css:41",
+      "web/visual-system.css:45",
+      "web/visual-system.css:74",
+      "web/visual-system.css:97",
+      "web/visual-system.css:130",
+      "web/visual-system.css:134",
+      "web/visual-system.css:151",
+      "web/visual-system.css:160",
+      "web/visual-system.css:162",
+      "web/visual-system.css:163",
+      "web/visual-system.css:164",
+      "web/workbench-layout.css:16",
+      "web/workbench-layout.css:28",
+      "web/workbench-layout.css:37",
+      "web/workbench-layout.css:39",
+      "web/workbench-layout.css:79",
+      "web/workspace.css:9",
+      "web/workspace.css:14",
+      "web/workspace.css:19",
+      "web/workspace.css:25",
+      "web/workspace.css:37",
+      "web/workspace.css:45",
+      "web/workspace.css:48",
+      "web/workspace.css:51",
+      "web/workspace.css:55",
+      "web/workspace.css:58",
+      "web/workspace.css:61",
+      "web/workspace.css:64",
+      "web/workspace.css:66",
+      "web/workspace.css:85",
+      "web/workspace.css:87",
+      "web/workspace.css:104",
+      "web/workspace.css:109",
+      "web/workspace.css:115",
+      "web/workspace.css:123",
+      "web/workspace.css:126",
+      "web/workspace.css:131",
+      "web/workspace.css:136",
+      "web/workspace.css:137",
+      "web/workspace.css:138",
+      "web/workspace.css:140",
+      "web/workspace.css:143",
+      "web/workspace.css:172",
+      "web/workspace.css:180",
+      "web/assets/motion/motion.css:220"
+    ]
+  },
+  {
+    "name": "--radius-panel",
+    "value": "8px",
+    "uses": [
+      "web/core-experience.css:32",
+      "web/core-experience.css:67",
+      "web/design-tokens.css:114",
+      "web/secondary-pages.css:37",
+      "web/visual-system.css:31",
+      "web/visual-system.css:57",
+      "web/visual-system.css:140",
+      "web/visual-system.css:154",
+      "web/workbench-layout.css:18",
+      "web/workbench-layout.css:24",
+      "web/workbench-layout.css:50"
+    ]
+  },
+  {
+    "name": "--radius-pill",
+    "value": "999px",
+    "uses": [
+      "web/product-theme.css:20",
+      "web/product-theme.css:31",
+      "web/product-theme.css:33",
+      "web/product-theme.css:34",
+      "web/product-theme.css:83",
+      "web/product-theme.css:92",
+      "web/product-theme.css:94",
+      "web/style.css:54",
+      "web/style.css:58",
+      "web/style.css:78",
+      "web/style.css:155",
+      "web/style.css:168",
+      "web/visual-system.css:112",
+      "web/assets/motion/motion.css:204",
+      "web/assets/motion/motion.css:209"
+    ]
+  },
+  {
+    "name": "--shadow-level-sm",
+    "value": "0 1px 3px var(--color-shadow-sm)",
+    "uses": [
+      "web/design-tokens.css:114",
+      "web/product-theme.css:8",
+      "web/product-theme.css:14",
+      "web/product-theme.css:23",
+      "web/product-theme.css:25",
+      "web/product-theme.css:26",
+      "web/product-theme.css:27",
+      "web/product-theme.css:31",
+      "web/product-theme.css:41",
+      "web/visual-system.css:20",
+      "web/visual-system.css:67"
+    ]
+  },
+  {
+    "name": "--shadow-level-md",
+    "value": "0 8px 24px var(--color-shadow-md)",
+    "uses": [
+      "web/design-tokens.css:114",
+      "web/visual-system.css:154"
+    ]
+  },
+  {
+    "name": "--icon-16",
+    "value": "16px",
+    "uses": [
+      "web/visual-system.css:186",
+      "web/visual-system.css:211",
+      "web/visual-system.css:218"
+    ]
+  },
+  {
+    "name": "--icon-20",
+    "value": "20px",
+    "uses": [
+      "web/product-theme.css:12",
+      "web/visual-system.css:21",
+      "web/visual-system.css:54",
+      "web/visual-system.css:210",
+      "web/workbench-layout.css:75"
+    ]
+  },
+  {
+    "name": "--icon-24",
+    "value": "24px",
+    "uses": [
+      "web/product-theme.css:44",
+      "web/visual-system.css:149"
+    ]
+  },
+  {
+    "name": "--icon-stroke",
+    "value": "1.5",
+    "uses": [
+      "web/product-theme.css:44",
+      "web/ui-enhancements.css:38",
+      "web/visual-system.css:21",
+      "web/visual-system.css:149",
+      "web/visual-system.css:210",
+      "web/visual-system.css:217",
+      "web/workspace.css:20",
+      "web/workspace.css:88",
+      "web/workspace.css:94",
+      "web/assets/motion/motion.css:64"
+    ]
+  },
+  {
+    "name": "--blue",
+    "value": "var(--color-action)",
+    "uses": [
+      "web/style.css:68",
+      "web/style.css:89",
+      "web/style.css:119",
+      "web/style.css:149",
+      "web/style.css:157",
+      "web/style.css:160",
+      "web/style.css:171",
+      "web/style.css:190",
+      "web/style.css:239",
+      "web/style.css:287",
+      "web/style.css:322",
+      "web/style.css:333",
+      "web/style.css:379",
+      "web/style.css:424",
+      "web/style.css:484",
+      "web/ui-enhancements.css:27",
+      "web/ui-enhancements.css:38",
+      "web/ui-enhancements.css:72",
+      "web/workspace.css:7",
+      "web/workspace.css:9",
+      "web/workspace.css:14",
+      "web/workspace.css:23",
+      "web/workspace.css:38",
+      "web/workspace.css:49",
+      "web/workspace.css:62",
+      "web/workspace.css:64",
+      "web/workspace.css:66",
+      "web/workspace.css:111",
+      "web/workspace.css:112",
+      "web/workspace.css:137",
+      "web/workspace.css:141",
+      "web/workspace.css:142",
+      "web/workspace.css:180"
+    ]
+  },
+  {
+    "name": "--blue-dark",
+    "value": "var(--color-action)",
+    "uses": [
+      "web/style.css:76",
+      "web/style.css:88",
+      "web/style.css:193",
+      "web/style.css:298",
+      "web/style.css:326",
+      "web/style.css:404",
+      "web/style.css:443",
+      "web/style.css:485",
+      "web/ui-enhancements.css:15",
+      "web/ui-enhancements.css:72",
+      "web/workspace.css:21",
+      "web/workspace.css:22",
+      "web/workspace.css:55",
+      "web/workspace.css:59",
+      "web/workspace.css:67",
+      "web/workspace.css:87",
+      "web/workspace.css:124",
+      "web/workspace.css:180"
+    ]
+  },
+  {
+    "name": "--blue-soft",
+    "value": "var(--color-brand-soft)",
+    "uses": [
+      "web/style.css:77",
+      "web/style.css:88",
+      "web/style.css:298",
+      "web/style.css:404",
+      "web/style.css:443",
+      "web/ui-enhancements.css:72",
+      "web/workspace.css:21",
+      "web/workspace.css:46",
+      "web/workspace.css:52",
+      "web/workspace.css:59",
+      "web/workspace.css:87"
+    ]
+  },
+  {
+    "name": "--bg",
+    "value": "var(--color-page)",
+    "uses": [
+      "web/style.css:11",
+      "web/workspace.css:33",
+      "web/assets/motion/motion.css:41",
+      "web/assets/motion/motion.css:43",
+      "web/assets/motion/motion.css:205",
+      "web/assets/motion/motion.css:210",
+      "web/assets/motion/motion.css:217",
+      "web/assets/motion/motion.css:221",
+      "web/assets/motion/motion.css:230",
+      "web/assets/motion/motion.css:317",
+      "web/assets/motion/motion.css:318"
+    ]
+  },
+  {
+    "name": "--card",
+    "value": "var(--color-surface)",
+    "uses": [
+      "web/workspace.css:41",
+      "web/assets/motion/motion.css:79"
+    ]
+  },
+  {
+    "name": "--text",
+    "value": "var(--color-text)",
+    "uses": [
+      "web/style.css:12",
+      "web/style.css:65",
+      "web/style.css:211",
+      "web/style.css:256",
+      "web/style.css:291",
+      "web/style.css:309",
+      "web/style.css:328",
+      "web/style.css:474",
+      "web/ui-enhancements.css:48",
+      "web/workspace.css:36",
+      "web/workspace.css:43",
+      "web/workspace.css:52",
+      "web/workspace.css:73"
+    ]
+  },
+  {
+    "name": "--text-2",
+    "value": "var(--color-text-secondary)",
+    "uses": [
+      "web/style.css:60",
+      "web/style.css:117",
+      "web/style.css:138",
+      "web/style.css:166",
+      "web/style.css:210",
+      "web/style.css:306",
+      "web/style.css:327",
+      "web/style.css:376",
+      "web/style.css:408",
+      "web/style.css:431",
+      "web/style.css:487",
+      "web/ui-enhancements.css:20",
+      "web/ui-enhancements.css:24",
+      "web/ui-enhancements.css:26",
+      "web/workspace.css:19",
+      "web/workspace.css:29",
+      "web/workspace.css:37",
+      "web/workspace.css:45",
+      "web/workspace.css:60",
+      "web/workspace.css:74"
+    ]
+  },
+  {
+    "name": "--text-3",
+    "value": "var(--color-text-muted)",
+    "uses": [
+      "web/style.css:48",
+      "web/style.css:118",
+      "web/style.css:203",
+      "web/style.css:242",
+      "web/style.css:255",
+      "web/style.css:262",
+      "web/style.css:292",
+      "web/style.css:294",
+      "web/style.css:303",
+      "web/style.css:308",
+      "web/style.css:311",
+      "web/style.css:343",
+      "web/style.css:355",
+      "web/style.css:371",
+      "web/style.css:392",
+      "web/style.css:394",
+      "web/style.css:426",
+      "web/style.css:468",
+      "web/style.css:471",
+      "web/ui-enhancements.css:36",
+      "web/ui-enhancements.css:47",
+      "web/workspace.css:16",
+      "web/workspace.css:17",
+      "web/workspace.css:25",
+      "web/workspace.css:27",
+      "web/workspace.css:31",
+      "web/workspace.css:34",
+      "web/workspace.css:35",
+      "web/workspace.css:44",
+      "web/workspace.css:68",
+      "web/workspace.css:71",
+      "web/workspace.css:72",
+      "web/workspace.css:78",
+      "web/workspace.css:80",
+      "web/workspace.css:83",
+      "web/workspace.css:91",
+      "web/workspace.css:92",
+      "web/workspace.css:93",
+      "web/workspace.css:97",
+      "web/workspace.css:113",
+      "web/workspace.css:183"
+    ]
+  },
+  {
+    "name": "--line",
+    "value": "var(--color-border)",
+    "uses": [
+      "web/style.css:35",
+      "web/style.css:106",
+      "web/style.css:167",
+      "web/style.css:226",
+      "web/style.css:265",
+      "web/style.css:278",
+      "web/style.css:305",
+      "web/style.css:344",
+      "web/style.css:375",
+      "web/style.css:387",
+      "web/style.css:414",
+      "web/style.css:432",
+      "web/ui-enhancements.css:18",
+      "web/ui-enhancements.css:32",
+      "web/ui-enhancements.css:40",
+      "web/ui-enhancements.css:71",
+      "web/workspace.css:12",
+      "web/workspace.css:33",
+      "web/workspace.css:37",
+      "web/workspace.css:56",
+      "web/workspace.css:75",
+      "web/workspace.css:138",
+      "web/workspace.css:170"
+    ]
+  },
+  {
+    "name": "--line-soft",
+    "value": "var(--color-divider)",
+    "uses": [
+      "web/style.css:115",
+      "web/style.css:128",
+      "web/style.css:234",
+      "web/style.css:249",
+      "web/style.css:252",
+      "web/style.css:347",
+      "web/style.css:524"
+    ]
+  },
+  {
+    "name": "--green",
+    "value": "var(--color-success)",
+    "uses": [
+      "web/style.css:86",
+      "web/style.css:87",
+      "web/style.css:302",
+      "web/style.css:314",
+      "web/style.css:406",
+      "web/style.css:423"
+    ]
+  },
+  {
+    "name": "--green-soft",
+    "value": "var(--color-success-soft)",
+    "uses": [
+      "web/style.css:86",
+      "web/style.css:302",
+      "web/style.css:406",
+      "web/style.css:444"
+    ]
+  },
+  {
+    "name": "--amber",
+    "value": "var(--color-warning)",
+    "uses": [
+      "web/style.css:83",
+      "web/style.css:259",
+      "web/style.css:351",
+      "web/ui-enhancements.css:10"
+    ]
+  },
+  {
+    "name": "--amber-soft",
+    "value": "var(--color-warning-soft)",
+    "uses": [
+      "web/style.css:300",
+      "web/style.css:405",
+      "web/style.css:437",
+      "web/style.css:507",
+      "web/ui-enhancements.css:9"
+    ]
+  },
+  {
+    "name": "--red",
+    "value": "var(--color-danger)",
+    "uses": [
+      "web/style.css:301",
+      "web/style.css:407"
+    ]
+  },
+  {
+    "name": "--red-soft",
+    "value": "var(--color-danger-soft)",
+    "uses": [
+      "web/style.css:301",
+      "web/style.css:407",
+      "web/style.css:442",
+      "web/ui-enhancements.css:33"
+    ]
+  },
+  {
+    "name": "--radius",
+    "value": "var(--radius-panel)",
+    "uses": [
+      "web/style.css:227",
+      "web/workspace.css:41"
+    ]
+  },
+  {
+    "name": "--shadow-sm",
+    "value": "var(--shadow-level-sm)",
+    "uses": [
+      "web/style.css:70",
+      "web/style.css:110",
+      "web/style.css:228",
+      "web/workspace.css:41"
+    ]
+  },
+  {
+    "name": "--shadow",
+    "value": "var(--shadow-level-md)",
+    "uses": [
+      "web/style.css:390",
+      "web/workspace.css:86",
+      "web/workspace.css:112"
+    ]
+  },
+  {
+    "name": "--font-display",
+    "value": "var(--font-family)",
+    "uses": []
+  },
+  {
+    "name": "--font-text",
+    "value": "var(--font-family)",
+    "uses": [
+      "web/workspace.css:3"
+    ]
+  },
+  {
+    "name": "--font-mono",
+    "value": "var(--font-family)",
+    "uses": [
+      "web/workspace.css:78"
+    ]
+  },
+  {
+    "name": "--p-bg",
+    "value": "var(--color-page)",
+    "uses": []
+  },
+  {
+    "name": "--p-surface",
+    "value": "var(--color-surface)",
+    "uses": []
+  },
+  {
+    "name": "--p-ink",
+    "value": "var(--color-text)",
+    "uses": []
+  },
+  {
+    "name": "--p-muted",
+    "value": "var(--color-text-muted)",
+    "uses": []
+  },
+  {
+    "name": "--p-accent",
+    "value": "var(--color-brand)",
+    "uses": []
+  },
+  {
+    "name": "--p-accent-ink",
+    "value": "var(--color-on-action)",
+    "uses": []
+  },
+  {
+    "name": "--p-action",
+    "value": "var(--color-action)",
+    "uses": []
+  },
+  {
+    "name": "--p-action-ink",
+    "value": "var(--color-on-action)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-bg",
+    "value": "var(--color-text)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-surface",
+    "value": "var(--color-text-secondary)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-ink",
+    "value": "var(--color-surface)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-muted",
+    "value": "var(--color-border)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-accent",
+    "value": "var(--color-surface)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-accent-ink",
+    "value": "var(--color-text)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-action",
+    "value": "var(--color-surface)",
+    "uses": []
+  },
+  {
+    "name": "--p-inv-action-ink",
+    "value": "var(--color-text)",
+    "uses": []
+  },
+  {
+    "name": "--action-ink",
+    "value": "var(--color-on-action)",
+    "uses": [
+      "web/assets/motion/motion.css:214",
+      "web/assets/motion/motion.css:226"
+    ]
+  },
+  {
+    "name": "--line-strong",
+    "value": "var(--color-border)",
+    "uses": [
+      "web/assets/motion/motion.css:79",
+      "web/assets/motion/motion.css:88"
+    ]
+  },
+  {
+    "name": "--r-btn",
+    "value": "var(--radius-control)",
+    "uses": [
+      "web/assets/motion/motion.css:144"
+    ]
+  },
+  {
+    "name": "--s-2",
+    "value": "var(--space-2)",
+    "uses": [
+      "web/assets/motion/motion.css:101",
+      "web/assets/motion/motion.css:102"
+    ]
+  },
+  {
+    "name": "--c-hi",
+    "value": "var(--color-transparent)",
+    "uses": []
+  },
+  {
+    "name": "--action",
+    "value": "var(--color-action)",
+    "uses": [
+      "web/assets/motion/motion.css:41",
+      "web/assets/motion/motion.css:195",
+      "web/assets/motion/motion.css:196",
+      "web/assets/motion/motion.css:213",
+      "web/assets/motion/motion.css:231",
+      "web/assets/motion/motion.css:317"
+    ]
+  },
+  {
+    "name": "--ink",
+    "value": "var(--color-text)",
+    "uses": [
+      "web/assets/motion/motion.css:43",
+      "web/assets/motion/motion.css:44",
+      "web/assets/motion/motion.css:79",
+      "web/assets/motion/motion.css:104",
+      "web/assets/motion/motion.css:144",
+      "web/assets/motion/motion.css:164",
+      "web/assets/motion/motion.css:191",
+      "web/assets/motion/motion.css:205",
+      "web/assets/motion/motion.css:217",
+      "web/assets/motion/motion.css:221",
+      "web/assets/motion/motion.css:230",
+      "web/assets/motion/motion.css:318"
+    ]
+  },
+  {
+    "name": "--feedback-duration",
+    "value": "160ms",
+    "uses": [
+      "web/app.js:106",
+      "web/core-experience.css:11",
+      "web/product-theme.css:51",
+      "web/product-theme.css:53"
+    ]
+  },
+  {
+    "name": "--control-min-size",
+    "value": "44px",
+    "uses": [
+      "web/interface-audit.css:5",
+      "web/interface-audit.css:6",
+      "web/interface-audit.css:7",
+      "web/visual-system.css:163",
+      "web/workspace.css:136"
+    ]
+  },
+  {
+    "name": "--ease",
+    "value": "cubic-bezier(.2,.8,.2,1)",
+    "uses": [
+      "web/app.js:106",
+      "web/core-experience.css:11",
+      "web/product-theme.css:14",
+      "web/product-theme.css:51",
+      "web/product-theme.css:53"
+    ]
+  },
+  {
+    "name": "--display-weight",
+    "value": "var(--font-weight-semibold)",
+    "uses": []
+  },
+  {
+    "name": "--display-tracking",
+    "value": "-.025em",
+    "uses": []
+  },
+  {
+    "name": "--display-tracking-xl",
+    "value": "-.03em",
+    "uses": []
+  }
+]

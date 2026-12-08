@@ -1,0 +1,9 @@
+<view a:if="{{url}}" class="wrap">
+  <web-view src="{{url}}" onMessage="onMessage" />
+</view>
+<view a:else class="page">
+  <view class="card empty">
+    <text>没有拿到收银台地址。</text>
+    <view class="btn btn-ghost btn-small mt16" onTap="back">返回订单</view>
+  </view>
+</view>

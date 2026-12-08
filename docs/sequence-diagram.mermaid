@@ -1,0 +1,80 @@
+sequenceDiagram
+    autonumber
+    actor U as 商家(移动端)
+    participant W as web/mobile.html + cards.js
+    participant I as server/index.js + context/scope
+    participant A as agent.js + understanding.js
+    participant C as cards.js + agent-state.js
+    participant P as purchase-task.js
+    participant V as inventory.js + replenish.js
+    participant S as suppliers.js + quotes.js + alerts.js
+    participant O as order.js + catalog.quote/constraints
+    participant Y as payment.js + payment-mode.js
+    participant G as alipay/gateway.js (模拟网关)
+    participant F as fulfillment.js + memory.js
+    participant D as store.js / data/db.json
+
+    U->>W: ①「下周补齐打包盒/餐巾纸/手套，预算500，优先老供应商」
+    W->>I: POST /api/chat {session_id,text} + Bearer
+    I->>I: context.resolve → ctx(m_demo,owner,demo) → scope
+    I->>A: handleChat(session_id,text)
+    A->>A: understanding.parse(rules) → slots{items[3],budget:500,supplier_pref:last}
+    A->>D: load_memory(trace) / mergeSlots / clear_fields
+    A->>C: emit('chat_accepted') → understanding → calculating
+    A->>V: GET inventory ② → 3 项真实台账(origin=demo)
+    A->>V: POST /api/replenish/calc ③ → suggest_qty + breakdown[]
+    Note over V: daily_usage 缺失 → 422 NEED_USAGE_ESTIMATE<br/>不产出补货数量，返回估算表单
+    A->>S: GET suppliers/:id/quotes ④ → 历史/当前报价
+    S->>S: change_pct=(198-168)/168=17.9% (程序计算)
+    S->>C: emit('price_alert') → warning ⑤ + price_alert 卡片
+    A->>O: catalog.quote × 3 + constraints.evaluate
+    O-->>C: supplier_compare 卡片 ⑥（原/备用含运费总价/可供量/交期）
+    C->>C: emit('compare_price') → comparing → proposal_ready
+    A-->>W: message.cards[] + agent_state + trace（真实工具阶段）
+    W->>W: cards.js 按 card_type 渲染（禁止解析 Markdown）
+
+    U->>W: ⑦ 卡片内联改第2项数量 500→300
+    W->>I: POST /api/cards/:id/action {action:'edit_qty',patch}
+    I->>P: purchase-task.recalc(task_id, patch)
+    P->>O: quote × 3 重算 goods_amount/freight/total
+    P-->>W: ⑧ 同一 purchase_task_id + total 重算 + over_budget/conflicts
+    Note over P: 预算改 50 → status=conflicts + 调整项，不生成虚假报价
+
+    U->>W: ⑨ 点「去审核」
+    W->>I: GET /order-review.html?order_id=... (独立审核页)
+    I->>O: POST /api/orders/:id/review {client_total?}
+    O->>O: 服务端重算，忽略前端金额；不符→409 AMOUNT_TAMPERED
+    O-->>W: quote{total,quote_valid_until,plan_source} + review_token + payment_mode
+    W->>U: 展示规格/收款方/货款/运费/总额/交期/有效期/方案来源/模式角标
+
+    U->>W: 明确确认（携带 review_token + idempotency_key）
+    W->>I: POST /api/orders/:id/confirm
+    I->>O: 二次重算 → 变化则 409 QUOTE_CHANGED 要求重新审核
+    O->>Y: payment.create(order) → payment_id + payment_mode
+    Note over O,Y: 确认后才生成 payment_id；status=awaiting_payment
+    Y-->>W: ⑩ pay_url（模拟收银台）+ 全站模式角标
+    C->>C: emit('payment_initiated') → paying
+
+    W->>G: 打开 /mock-alipay/gateway.do（真实 RSA2 签名）
+    G->>I: POST /api/alipay/notify（签名通知，非真实交易）
+    I->>I: settleNotify: 验签→app_id→交易状态→金额一致→幂等
+    I->>Y: p.status=paid + saveNow()
+    I->>O: ⑪ markPaid → order.status=paid（仅服务端确认）
+    I->>C: emit('payment_confirmed_server') → paid
+    Note over C: 重放同一通知：p.status 已 paid → already，状态不回退
+    I->>P: ⑫ purchase_task.status=ordered + order_id 关联
+
+    U->>W: ⑬ 模拟发货
+    W->>I: POST /api/orders/:id/ship
+    I->>F: fulfillment.ship → shipped(simulated=true) + 模拟节点
+    Note over F: 无承运商/运单号；禁用 STEPS 定时推进
+
+    U->>W: ⑭ 确认收货（实际数量 + 缺货破损）
+    W->>I: POST /api/orders/:id/receive
+    I->>F: receive → received + receipts + stock_ledger 唯一键恰好 1 条
+    F->>V: inventory 增加
+    F->>D: memory.refreshFromReceipt()
+    F->>C: emit('order_received') → completed ⑮
+    I-->>W: {order,ledger_entry,inventory_delta,agent_state:'completed'}
+    W->>U: 支付成功≠已收货；收货后才 completed
+    Note over I,F: 第二次 receive → 409 DUPLICATE_RECEIVE 且库存不变

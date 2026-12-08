@@ -1,0 +1,4 @@
+.stage{justify-content:center}.hero small,.hero b{display:block}.phone>.composer{position:static;flex:none;margin:0;padding:8px 14px}.viewport{min-height:0;flex:1}.tabbar{position:static;flex:none;padding-bottom:env(safe-area-inset-bottom)}.tabbar button{font-size:15px}.card small{display:block;color:#566780}.screen label{display:block}
+@media(max-width:640px){.phone{height:var(--visible-height,100dvh);max-height:100dvh;display:flex;flex-direction:column}.stage,.phone,.viewport{min-height:0}.statusbar,.topbar{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){.wrap{width:100%;padding:0}.phone{width:100%;flex:1 1 100%;border:0;border-radius:0}.tabbar{min-height:48px;flex:0 0 auto}.tabbar button{min-height:48px}}

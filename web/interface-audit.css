@@ -1,0 +1,48 @@
+/* Verified UI corrections. Values reuse the existing design system. */
+.requirement-summary { max-height:none;overflow:visible; }
+.col-main,.modal-body { scrollbar-gutter:stable; }
+button,a,input,textarea,select,summary { touch-action:manipulation;scroll-margin-block:var(--space-4); }
+button { min-height:var(--control-min-size); }
+#mobileCapabilityInfo,.supplier-row .btn,.scene-context .link-btn { min-height:var(--control-min-size); }
+.quick { min-height:var(--control-min-size);font-size:var(--font-size-14); }
+.logo { background:var(--color-action); }
+[tabindex="-1"]:focus-visible { outline:2px solid var(--color-action);outline-offset:var(--space-1); }
+.recommendation,.rejected-item,.sheet-section,.order-row-copy,.memory-entry,.task-card { overflow-wrap:anywhere; }
+.order-row-decision,.memory-entry-actions,.task-priorities>div,.rejected-heading>* { min-width:0; }
+.order-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.memory-entry { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.ord-amt,.memory-entry-actions>strong,.budget-row-label>strong { max-width:100%;overflow-wrap:anywhere; }
+.budget-row-label { flex-wrap:wrap; }
+.budget-row-label>strong { margin-left:auto; }
+.modal { scroll-padding-block:var(--space-4); }
+.purchase-confirm .modal-body { flex:1 1 auto;min-height:0; }
+.modal-head>div { min-width:0;overflow-wrap:anywhere; }
+.modal-head .x-btn { flex-shrink:0; }
+.modal-foot { padding-bottom:max(var(--space-4),env(safe-area-inset-bottom)); }
+.modal-error:focus { outline:2px solid var(--color-action);outline-offset:var(--space-1); }
+.updated-at { min-height:calc(var(--font-size-14) * var(--line-height-body)); }
+/* Legacy entrance animations replayed on every list/chat render. */
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after { animation:none!important; }
+@media(max-width:767px) {
+ .order-row,.memory-entry { grid-template-columns:minmax(0,1fr); }
+ .order-row-decision,.memory-entry-actions { grid-template-columns:minmax(0,1fr);justify-items:end; }
+ .order-row-decision .ord-amt { grid-column:1;grid-row:auto; }
+ .order-row-decision>.btn,.memory-entry-actions>.btn { justify-self:stretch; }
+}
+/* One scroll surface on short screens: never clip confirmation actions. */
+@media(max-height:600px) {
+ .purchase-confirm { display:block;max-height:calc(100dvh - var(--space-4));overflow-y:auto;overscroll-behavior:contain; }
+ .purchase-confirm .modal-body { overflow:visible; }
+ /* 对话列保持"头部固定 + 消息区滚动 + 输入区固定"的三段结构；
+    改由消息区自己滚动，避免整列变滚动容器把输入框推出视口。 */
+ #view-work .col-chat { overflow:hidden; }
+ #view-work .chat-body { flex:1 1 auto;min-height:96px;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px; }
+ #view-work .col-head,#view-work .chat-foot { flex-shrink:0; }
+ /* 短屏优先把高度让给消息区：入场引导与快捷键提示属于辅助信息，先收起。 */
+ #view-work #entryControls,
+ #view-work .input-hint,
+ #view-work .quick-row { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
+}

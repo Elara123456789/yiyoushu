@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>蚁有数 · 手机端运行版</title>
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root{
+    --bg:#F2F7FF; --card:#FFFFFF; --ink:#1B2A44; --muted:#7C8BA3;
+    --brand:#2F5EA8; --brand-soft:#E8F1FF; --line:#DCE7F7;
+    --accent:#4C8BF5; --amber:#B7791F; --amber-bg:#FFF6E5;
+    --green:#1E7A55; --green-bg:#E7F7EF; --blue:#2F5EA8; --blue-bg:#EAF2FF;
+    --gray:#7C8BA3; --gray-bg:#F1F4F9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+       background-image:radial-gradient(900px 500px at 15% -10%,#FFFFFF 0%,rgba(255,255,255,0) 70%),radial-gradient(800px 500px at 95% 110%,#DCEBFF 0%,rgba(220,235,255,0) 70%);}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 20px 40px}
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  .topbar h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px}
+  .topbar p{margin:0;color:var(--muted);font-size:12px}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .top-actions a,.top-actions button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;
+      border:1px solid var(--line);background:#fff;color:var(--brand);text-decoration:none;font-size:12px;font-weight:600;cursor:pointer}
+  .top-actions a:hover,.top-actions button:hover{border-color:var(--accent);background:var(--brand-soft)}
+  .stage{display:flex;gap:28px;align-items:flex-start;justify-content:center}
+  .sidenote{width:290px;flex:0 0 290px;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.82)}
+  .sidenote h2{font-size:14px;margin:0 0 10px}
+  .sidenote p{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .sidenote code{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:1px 6px;font-size:11px}
+  .sidenote ul{margin:0;padding-left:18px;color:var(--muted);font-size:12px}
+  .sidenote li{margin-bottom:6px}
+  .badge-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--green);background:var(--green-bg);
+      padding:4px 9px;border-radius:20px;font-weight:600;margin-bottom:12px}
+  .badge-live i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* ---------- 手机壳 ---------- */
+  .phone{width:390px;flex:0 0 390px;height:min(820px,calc(100vh - 150px));min-height:560px;background:#fff;
+      border:9px solid #FFFFFF;border-radius:40px;box-shadow:0 24px 60px rgba(31,66,120,.18),0 0 0 1px var(--line);
+      display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .statusbar{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+      font-size:11px;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#EDF4FF,#FFFFFF)}
+  .statusbar span{font-weight:500;color:var(--muted)}
+  .viewport{flex:1;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#F7FBFF 0%,#EDF4FF 100%)}
+  .viewport::-webkit-scrollbar{width:0}
+  .screen{display:none;padding:14px 14px 24px}
+  .screen.on{display:block}
+  .navline{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px}
+  .navline h2{font-size:18px;margin:0}
+  .navline small{font-size:11px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;
+      box-shadow:0 6px 18px rgba(47,94,168,.05)}
+  .card h3{font-size:13px;margin:0 0 10px}
+  .hero{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#EAF3FF,#FFFFFF)}
+  .hero img{width:86px;height:86px;object-fit:contain;flex:0 0 86px}
+  .hero .kicker{font-size:11px;color:var(--brand);font-weight:700;letter-spacing:.5px}
+  .hero p{margin:5px 0 0;font-size:12px;color:var(--ink)}
+  .stats{display:flex;gap:8px;margin-bottom:12px}
+  .stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:18px;color:var(--brand)}
+  .stat span{font-size:10px;color:var(--muted)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:7px 11px;font-size:11px;cursor:pointer}
+  .chip:hover{background:var(--brand-soft);border-color:var(--accent)}
+  .chip.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .rail{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px}
+  .rail::-webkit-scrollbar{height:0}
+  .sup{flex:0 0 168px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;cursor:pointer;text-align:left}
+  .sup:hover{border-color:var(--accent)}
+  .sup b{display:block;font-size:12px;margin-bottom:3px}
+  .sup small{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+  .sup .tag{display:inline-block;margin-top:7px;font-size:9px;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:2px 6px}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .kv:last-child{border-bottom:0}
+  .kv span{color:var(--muted);flex:0 0 84px}
+  .kv b{font-weight:600;text-align:right;word-break:break-all}
+  .pill{display:inline-block;font-size:10px;font-weight:700;border-radius:20px;padding:3px 9px}
+  .pill.amber{color:var(--amber);background:var(--amber-bg)}
+  .pill.green{color:var(--green);background:var(--green-bg)}
+  .pill.blue{color:var(--blue);background:var(--blue-bg)}
+  .pill.gray{color:var(--gray);background:var(--gray-bg)}
+  .empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 8px}
+  .list-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
+  .list-item:hover{border-color:var(--accent)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .row b{font-size:13px}
+  .muted{color:var(--muted);font-size:11px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:9px 13px;
+      font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;text-decoration:none}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:#fff;color:var(--brand)}
+  .btn.sm{padding:6px 10px;font-size:11px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+  /* 对话 */
+  .msgs{min-height:150px;max-height:min(56dvh,460px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding-right:2px}
+  .bubble{max-width:86%;border-radius:14px;padding:10px 12px;margin-bottom:9px;font-size:12px;line-height:1.6;white-space:normal}
+  .bubble.agent{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+  .bubble.user{background:var(--brand);color:#fff;margin-left:auto;border-top-right-radius:4px}
+  .bubble strong{font-weight:700}
+  .bubble.user strong{color:#fff}
+  .cand{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px}
+  .cand .row{margin-bottom:5px}
+  .cand .price{color:var(--brand);font-weight:700;font-size:14px}
+  .cand .meta{font-size:10px;color:var(--muted);margin-bottom:8px}
+  .composer{display:flex;gap:7px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(237,244,255,0),#EDF4FF 22%);padding-top:8px}
+  .composer input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:12px;outline:none;background:#fff;color:var(--ink)}
+  .composer input:focus{border-color:var(--accent)}
+  .composer button{border:0;border-radius:11px;background:var(--brand);color:#fff;font-weight:700;font-size:12px;padding:0 15px;cursor:pointer}
+  .composer button[disabled]{opacity:.55}
+  .quick{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+  .quick::-webkit-scrollbar{height:0}
+
+  /* 底栏 */
+  .tabbar{flex:0 0 66px;display:flex;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:4px}
+  .tabbar button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:3px;font-size:10px;color:var(--muted);cursor:pointer}
+  .tabbar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button.on{color:var(--brand);font-weight:700}
+  .tabbar button.on svg{stroke-width:2.2}
+
+  /* 浮层 */
+  .sheet{position:absolute;inset:0;background:rgba(20,38,66,.36);display:none;align-items:flex-end;z-index:9}
+  .sheet.on{display:flex}
+  .sheet-panel{width:100%;max-height:82%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;
+      animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .sheet-head b{font-size:14px}
+  .sheet-head button{border:0;background:var(--gray-bg);color:var(--muted);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:15px}
+  .sheet-body{overflow-y:auto;padding:14px 16px 22px}
+  .sheet-body .card{margin-bottom:10px;padding:12px}
+  .table{width:100%;border-collapse:collapse;font-size:11px}
+  .table th,.table td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  .table th{color:var(--muted);font-weight:600;font-size:10px}
+  .toast{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);background:rgba(27,42,68,.92);color:#fff;
+      font-size:11px;padding:9px 14px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:82%;text-align:center}
+  .toast.on{opacity:1}
+  @media (max-width:900px){.sidenote{display:none}.stage{justify-content:center}}
+</style>
+<link rel="stylesheet" href="/mobile.css?v=20261207a"></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>蚁有数 · 手机端运行版</h1>
+      <p>四 tab 手机版，与网页端共用同一套真实接口 · http://127.0.0.1:8787 · 本地模拟支付，无真实资金交易</p>
+    </div>
+    <div class="top-actions">
+      <a href="/" target="_blank" rel="noopener">打开网页端 ↗</a>
+      <a href="/prototype/ashu.html" target="_blank" rel="noopener">打开阿数原型 ↗</a>
+      <button type="button" data-act="refresh-all">刷新全部数据</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="statusbar"><b id="clock">9:41</b><span>5G ▮▮▮ 87%</span></div>
+      <div class="viewport" id="viewport">
+
+        <!-- 首页 -->
+        <section class="screen on" id="screen-home">
+          <div class="navline"><h2>今天要做什么</h2><small id="homeDate"></small></div>
+          <div class="card hero">
+            <img src="/assets/ashu/ashu-board.webp" alt="阿数" />
+            <div><div class="kicker">阿数 · 采购助手</div><b id="ashu-status"></b><small id="mode-label"></small><p id="homeBrief">正在读取今天的采购情况…</p></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="statOrders">–</b><span>采购订单</span></div>
+            <div class="stat"><b id="statTasks">–</b><span>周期任务</span></div>
+            <div class="stat"><b id="statMemory">–</b><span>采购记忆</span></div>
+          </div>
+          <div class="card">
+            <h3>一句话开始采购</h3>
+            <div class="chips" id="quickHome"></div><button class="chip" id="joint-plan">准备下周联合清单</button><form id="joint-form" hidden></form>
+          </div>
+          <div class="card">
+            <h3>本店可下单 <span class="muted">· 点卡片看供应能力与询价</span></h3>
+            <div class="rail" id="supRail"><div class="empty">加载中…</div></div>
+          </div>
+          <div class="card">
+            <h3>待确认需求</h3>
+            <div id="homeTasks"><div class="empty">加载中…</div></div>
+          </div>
+
+        <div id="conversation">
+          <div class="navline"><h2>采购对话</h2><small>规则识别 · 本地演示</small></div>
+          <div id="msgs" class="msgs"></div>
+          <div id="cands"></div>
+          <div class="quick" id="quickChat"></div>
+          <div id="businessCards"></div></div>
+        </section>
+
+        <!-- 订单 -->
+        <section class="screen" id="screen-orders">
+          <div class="navline"><h2>采购订单</h2><small>点卡片看详情与收银台</small></div>
+          <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn ghost sm" type="button" data-act="refresh-orders">刷新状态</button>
+            <a class="btn sm" href="/shop.html" style="text-decoration:none;display:inline-flex;align-items:center">进入采购市场</a>
+          </div>
+          <h3>采购清单与供应商</h3><div id="procureData"></div><h3>订单</h3><div id="orderList"><div class="empty">加载中…</div></div>
+        </section>
+
+        <section class="screen" id="screen-ops"><div class="navline"><h2>经营</h2></div><div id="opsData"></div></section>
+        <!-- 我的 -->
+        <section class="screen" id="screen-me">
+          <div class="navline"><h2>我的店铺</h2><small>本机演示数据</small></div>
+          <div class="card"><h3>店铺信息</h3><form id="loginForm"><input name="username" placeholder="账号" required><input name="password" type="password" placeholder="密码" required><button class="btn">登录</button></form><p id="identity"></p><button class="btn ghost" id="reset-demo">重置演示数据</button><p id="agentPayLabel">官方 Agent Pay · 未实现 · 待授权</p><div id="mePrefs"></div></div>
+          <div class="card"><h3>运行环境</h3><div id="meEnv"></div></div>
+          <div class="card"><h3>周期任务 / 需求记录</h3><div id="meTasks"></div></div>
+          <div class="card"><h3>采购记忆</h3><div id="meMemory"></div></div>
+        </section>
+      </div>
+
+                <div class="composer">
+            <input id="chatInput" type="text" placeholder="说一句要买什么，例如：500个1000ml打包盒" autocomplete="off" />
+            <button type="button" id="sendBtn">发送</button>
+          </div>
+      <nav class="tabbar" id="tabbar">
+        <button type="button" class="on" data-act="tab" data-tab="home">阿数</button><button type="button" class="" data-act="tab" data-tab="orders">采购</button><button type="button" class="" data-act="tab" data-tab="ops">经营</button><button type="button" class="" data-act="tab" data-tab="me">我的</button></nav>
+
+      <div class="sheet" id="sheet">
+        <div class="sheet-panel">
+          <div class="sheet-head"><b id="sheetTitle">详情</b><button type="button" data-act="close-sheet" aria-label="关闭">×</button></div>
+          <div class="sheet-body" id="sheetBody"></div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    
+  </div>
+</div>
+
+<script src="/cards.js"></script><script src="/ashu-state.js"></script><script src="/mobile.js?v=20261207a"></script>
+</body>
+</html>

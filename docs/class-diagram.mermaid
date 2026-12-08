@@ -1,0 +1,241 @@
+classDiagram
+    class Merchant {
+      +String id
+      +String name
+      +String type
+      +String mode
+      +String[] store_ids
+      +Object prefs
+      +Number price_alert_threshold
+    }
+    class User {
+      +String id
+      +String merchant_id
+      +String role
+      +String username
+      +Boolean demo
+    }
+    class Ctx {
+      +User user
+      +Merchant merchant
+      +String mode
+      +String token
+      +Boolean compat
+      +assertRole(roles)
+      +assertMerchant(queryId)
+    }
+    class Product {
+      +String id
+      +String category
+      +String supplier_id
+      +Number price_per_unit
+      +Number moq
+      +Number units_per_pack
+      +Boolean sell_by_pack
+      +Number stock
+      +Number lead_time_hours
+      +Object freight
+    }
+    class Supplier {
+      +String id
+      +String merchant_id
+      +String status
+      +String[] main_products
+      +Object[] performance
+    }
+    class Quote {
+      +String supplier_id
+      +String sku_id
+      +Number price
+      +Number valid_until
+      +String source_ref
+    }
+    class InventoryItem {
+      +String sku_id
+      +Number on_hand
+      +Number daily_usage
+      +String daily_usage_source
+      +Number safety_stock
+      +Number in_transit_qty
+      +Number last_checked_at
+    }
+    class StockLedgerEntry {
+      +String unique_key
+      +String type
+      +Number qty_delta
+      +String ref_order_id
+    }
+    class PurchaseTask {
+      +String id
+      +String merchant_id
+      +String status
+      +Number budget
+      +Item[] items
+      +Group[] by_supplier
+      +Number total
+      +Boolean over_budget
+      +Conflict[] conflicts
+      +recalc(patch)
+    }
+    class Order {
+      +String id
+      +String merchant_id
+      +String status
+      +Item[] items
+      +Number total
+      +String payment_id
+      +Object review
+      +String receive_unique_key
+      +review(clientTotal)
+      +confirm(token, idemKey)
+    }
+    class Payment {
+      +String id
+      +String payment_mode
+      +Boolean is_real
+      +Boolean is_simulated
+      +String status
+      +String out_trade_no
+    }
+    class Receipt {
+      +String order_id
+      +String receive_unique_key
+      +Object[] received_qty
+      +Object[] shortage_damage
+    }
+    class Alert {
+      +String type
+      +Number prev_price
+      +Number cur_price
+      +Number change_pct
+      +String source_ref
+    }
+    class WeeklyReport {
+      +Object period
+      +Metric[] metrics
+      +Object savings
+    }
+    class Card {
+      +String id
+      +String card_type
+      +Object payload
+      +Action[] actions
+      +String data_origin
+      +Boolean simulated
+      +String source_ref
+    }
+    class AgentState {
+      +String state
+      +Number since
+      +String event
+      +String event_id
+      +String asset
+      +derive(session,event,payload)
+      +emit(session,event,src)
+    }
+    class OperationLog {
+      +String user_id
+      +String action
+      +String target_id
+      +Number at
+    }
+
+    class Store {
+      +get() Object
+      +save() void
+      +saveNow() void
+      +uid(prefix) String
+      +resetScoped(merchantId) void
+    }
+    class ContextSvc {
+      +resolve(req) Ctx
+      +assertRole(ctx,roles) void
+    }
+    class ScopeSvc {
+      +all(db,collection,ctx) Array
+      +owned(db,collection,id,ctx) Object
+      +writable(rec,ctx) void
+    }
+    class CatalogSvc {
+      +quote(product,qty,unit) QuoteResult
+      +search(opts) Candidates
+      +specText(p) String
+    }
+    class ConstraintSvc {
+      +evaluate(p,q,slots) CheckResult
+      +failure(result) Object
+    }
+    class ReplenishSvc {
+      +calc(items,ctx) Result[]
+    }
+    class PurchaseTaskSvc {
+      +create(ctx,input) PurchaseTask
+      +recalc(id,patch,ctx) PurchaseTask
+      +splitBySupplier(task) Group[]
+    }
+    class CardSvc {
+      +build(ctx,inputs) Card[]
+      +applyAction(id,action,patch,ctx) Object
+    }
+    class AgentStateSvc {
+      +derive(session,event,payload) AgentState
+      +emit(session,event,src) void
+    }
+    class OrderSvc {
+      +createFromDraft(args) Order
+      +review(id,clientTotal,ctx) Object
+      +confirm(id,token,idem,ctx) Object
+      +markPaid(id) Order
+    }
+    class PaymentSvc {
+      +currentMode() Object
+      +create(order) Payment
+      +settle(id,outcome) Object
+    }
+    class FulfillmentSvc {
+      +ship(id,ctx) Object
+      +receive(id,payload,ctx) Object
+    }
+    class ReportSvc {
+      +weekly(ctx) WeeklyReport
+    }
+    class DemoSvc {
+      +mode() Object
+      +reset(ctx) Object
+    }
+    class MemorySvc {
+      +summary(ctx) Object
+      +refreshFromReceipt(receipt) void
+    }
+
+    Merchant "1" --> "*" User : 拥有
+    Merchant "1" --> "*" Supplier : 隔离
+    Merchant "1" --> "*" PurchaseTask : 隔离
+    Merchant "1" --> "*" Order : 隔离
+    Ctx ..> Merchant : 携带(唯一可信来源)
+    Ctx ..> User : 携带
+    ContextSvc ..> Ctx : 产出
+    ScopeSvc ..> Ctx : 依赖
+    ScopeSvc ..> Store : 读取
+    Order "1" --> "*" Product : items 内嵌快照
+    Order "1" --> "1" Payment : confirm后生成
+    Order "1" --> "1" Receipt : receive后生成
+    Receipt "1" --> "1" StockLedgerEntry : unique_key 恰好1条
+    StockLedgerEntry ..> InventoryItem : 更新
+    PurchaseTask "1" --> "*" Card : 生成
+    Supplier "1" --> "*" Quote : 历史报价
+    Quote "1" --> "*" Alert : change_pct 计算
+    Order ..> WeeklyReport : source_ref 下钻
+    AgentStateSvc ..> CardSvc : 事件驱动
+    CardSvc ..> CatalogSvc : 取价(不采信模型)
+    CardSvc ..> ConstraintSvc : 五项硬约束
+    PurchaseTaskSvc ..> CatalogSvc : 逐项 quote
+    PurchaseTaskSvc ..> ReplenishSvc : suggest_qty
+    OrderSvc ..> CatalogSvc : 二次重算
+    OrderSvc ..> ConstraintSvc : 二次校验
+    OrderSvc ..> PaymentSvc : create
+    FulfillmentSvc ..> MemorySvc : 收货后刷新
+    FulfillmentSvc ..> AgentStateSvc : emit completed
+    ReportSvc ..> Store : 只读聚合
+    DemoSvc ..> Store : resetScoped
+    OperationLog ..> Ctx : 记录(不含密钥)

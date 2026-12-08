@@ -1,0 +1,48 @@
+<view class="page">
+  <view a:if="{{error}}" class="error-box"><text>{{error}}</text><view class="btn btn-ghost btn-small mt16" onTap="load">重试</view></view>
+  <view a:if="{{loading}}" class="card empty"><text>正在读取订单…</text></view>
+
+  <block a:if="{{order}}">
+    <view class="card">
+      <view class="row">
+        <text class="muted">{{order.no}}</text>
+        <text class="pill {{statusClass}}">{{statusText}}</text>
+      </view>
+      <text class="amount">{{amount}}</text>
+      <text class="muted">含运费 · {{order.createdText}}</text>
+    </view>
+
+    <view class="card">
+      <view class="sec">商品</view>
+      <view a:for="{{order.items}}" a:key="sku_id" class="item">
+        <text class="item-name">{{item.name}}</text>
+        <text class="muted">{{item.spec_text}} · {{item.billable_qty}}{{item.base_unit}}</text>
+        <view class="row mt8">
+          <text class="muted">{{item.supplier.name}}</text>
+          <text>{{item.priceText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="sec">费用</view>
+      <view class="row mt8"><text class="muted">货款</text><text>¥{{goodsText}}</text></view>
+      <view class="row mt8"><text class="muted">运费</text><text>¥{{freightText}}</text></view>
+      <view class="row mt8"><text class="muted">合计</text><text class="amount-small">{{amount}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="sec">进度</view>
+      <view a:for="{{order.timeline}}" a:key="at" class="row mt8">
+        <text class="muted">{{item.when}}</text>
+        <text>{{item.text}}</text>
+      </view>
+      <text a:if="{{!order.timeline.length}}" class="muted">暂无进度记录。</text>
+    </view>
+
+    <view a:if="{{order.status === 'awaiting_confirm'}}" class="btn btn-primary" onTap="confirmOrder">确认订单</view>
+    <view a:if="{{order.status === 'awaiting_payment' || order.status === 'payment_unknown'}}" class="btn btn-primary" onTap="payOrder">去支付（演示）</view>
+    <view a:if="{{order.status === 'awaiting_confirm' || order.status === 'awaiting_payment'}}" class="btn btn-ghost" onTap="cancelOrder">取消订单</view>
+    <view class="tip">演示环境：支付走本地模拟网关，不产生真实资金。真实收款需商户签约。</view>
+  </block>
+</view>

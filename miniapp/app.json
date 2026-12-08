@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/ashu/index",
+    "pages/procure/index",
+    "pages/ops/index",
+    "pages/me/index",
+    "pages/home/index",
+    "pages/chat/index",
+    "pages/orders/index",
+    "pages/order-detail/index",
+    "pages/tasks/index",
+    "pages/suppliers/index",
+    "pages/supplier-detail/index",
+    "pages/cashier/index",
+    "pages/order-review/index"
+  ],
+  "window": {
+    "defaultTitle": "蚁有数 · 商家采购",
+    "titleBarColor": "#FFFFFF",
+    "backgroundColor": "#EDF4FF",
+    "pullRefresh": false,
+    "allowsBounceVertical": "NO"
+  },
+  "tabBar": {
+    "textColor": "#7C8BA3",
+    "selectedColor": "#2F5EA8",
+    "backgroundColor": "#FFFFFF",
+    "items": [
+      {
+        "pagePath": "pages/ashu/index",
+        "name": "阿数"
+      },
+      {
+        "pagePath": "pages/procure/index",
+        "name": "采购"
+      },
+      {
+        "pagePath": "pages/ops/index",
+        "name": "经营"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "name": "我的"
+      }
+    ]
+  }
+}

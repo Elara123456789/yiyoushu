@@ -1,0 +1,117 @@
+/* 供应链图谱 · 品类—品相（只读资料页）
+   视觉值全部取自 design-tokens；冰蓝玻璃层次与既有卡片一致。 */
+
+.supply-page { max-width: 1180px; }
+
+.supply-page .card { border: 1px solid var(--color-glass-edge); border-radius: var(--radius-glass-card); background: var(--color-glass-strong); box-shadow: var(--shadow-level-sm); }
+.supply-page .card-head { border-bottom-color: var(--color-divider); }
+.supply-page .card-body { padding: var(--space-5) var(--space-5) var(--space-5); }
+
+.supply-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------------- 框架 ---------------- */
+.supply-framework { margin-bottom: var(--space-4); }
+.supply-lead { margin: 0 0 var(--space-4); font-size: var(--font-size-14); line-height: var(--line-height-body); color: var(--color-text); max-width: 88ch; }
+.supply-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.supply-metric { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-subtle); border: 1px solid var(--color-glass-edge); }
+.supply-metric span { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+.supply-metric strong { font-size: var(--font-size-24); font-weight: var(--font-weight-semibold); color: var(--color-action); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.supply-note { margin: 0 0 var(--space-4); font-size: var(--font-size-12); line-height: var(--line-height-body); color: var(--color-text-secondary); max-width: 96ch; }
+.supply-stats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
+.supply-stats span { font-size: var(--font-size-12); color: var(--color-text-secondary); border: 1px solid var(--color-glass-edge); background: var(--color-surface); border-radius: var(--radius-pill); padding: 3px 10px; }
+
+/* ---------------- 品类 ---------------- */
+.supply-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-4); }
+.supply-cat { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; padding: var(--space-3) var(--space-4); min-height: 76px; border: 1px solid var(--color-glass-edge); border-radius: var(--radius-glass-card); background: var(--color-glass); cursor: pointer; transition: border-color var(--feedback-duration) var(--ease), background var(--feedback-duration) var(--ease), box-shadow var(--feedback-duration) var(--ease); }
+.supply-cat:hover { border-color: var(--color-brand-border); }
+.supply-cat:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.supply-cat.is-on { background: var(--color-brand-soft); border-color: var(--color-brand-border); box-shadow: var(--shadow-level-sm); }
+.supply-cat-no { font-size: var(--font-size-12); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.supply-cat strong { font-size: var(--font-size-16); font-weight: var(--font-weight-semibold); color: var(--color-text); }
+.supply-cat.is-on strong { color: var(--color-action); }
+.supply-cat-meta { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+
+/* ---------------- 表格面板 ---------------- */
+.supply-panel { margin-bottom: var(--space-4); }
+.supply-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.supply-search { flex: 1 1 320px; min-width: 0; }
+.supply-search input { width: 100%; min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--color-glass-edge); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); font-family: inherit; font-size: var(--font-size-14); }
+.supply-search input::placeholder { color: var(--color-text-muted); }
+.supply-search input:focus { outline: none; border-color: var(--color-glass-focus); box-shadow: 0 0 0 3px var(--color-focus); }
+.supply-count { margin: 0 0 var(--space-3); font-size: var(--font-size-12); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+.supply-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--color-divider); border-radius: var(--radius-control); background: var(--color-surface); }
+.supply-swipe-hint { display: none; margin: 0 0 var(--space-2); font-size: var(--font-size-12); color: var(--color-text-muted); }
+.supply-table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: var(--font-size-12); line-height: var(--line-height-body); }
+.supply-table th, .supply-table td { padding: var(--space-3); vertical-align: top; text-align: left; border-bottom: 1px solid var(--color-divider); }
+.supply-table thead th { position: sticky; top: 0; z-index: 1; background: var(--color-surface-subtle); color: var(--color-text-secondary); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.supply-table tbody tr:last-child th, .supply-table tbody tr:last-child td { border-bottom: 0; }
+.supply-table tbody tr:hover { background: var(--color-surface); }
+.supply-table th[scope="row"] { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.supply-form { min-width: 190px; }
+.supply-role { min-width: 180px; color: var(--color-text-secondary); }
+.supply-brand { white-space: nowrap; }
+.supply-sku { white-space: nowrap; }
+.supply-data { color: var(--color-text-secondary); min-width: 200px; }
+.supply-loss-cell { color: var(--color-warning); font-weight: var(--font-weight-medium); white-space: nowrap; }
+
+.supply-group th { background: var(--color-surface-subtle); border-bottom: 1px solid var(--color-glass-edge); }
+.supply-group-no { font-size: var(--font-size-12); color: var(--color-text-muted); margin-right: var(--space-2); font-weight: var(--font-weight-regular); }
+.supply-group strong { font-size: var(--font-size-14); color: var(--color-text); }
+.supply-group-meta { float: right; font-size: var(--font-size-12); color: var(--color-text-secondary); font-weight: var(--font-weight-regular); }
+.supply-group-note td { background: var(--color-surface); }
+.supply-inline-note { margin: 0; font-size: var(--font-size-12); line-height: var(--line-height-body); color: var(--color-text-secondary); max-width: 100ch; }
+.supply-inline-note + .supply-inline-note { margin-top: var(--space-2); }
+.supply-inline-note b { color: var(--color-action); margin-right: var(--space-2); font-weight: var(--font-weight-medium); }
+
+.supply-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.sup-chip, .brand-chip { display: inline-flex; align-items: center; padding: 1px var(--space-2); border-radius: var(--radius-pill); border: 1px solid var(--color-glass-edge); background: var(--color-surface-subtle); color: var(--color-text-secondary); font-size: var(--font-size-12); }
+.brand-chip { background: var(--color-brand-soft); border-color: var(--color-brand-border); color: var(--color-action); }
+.supply-none { color: var(--color-border); }
+
+.supply-pending { margin-left: var(--space-2); padding: 0 var(--space-2); font-size: var(--font-size-12); align-self: center; }
+.supply-callout { margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-subtle); font-size: var(--font-size-12); line-height: var(--line-height-body); color: var(--color-text-secondary); }
+.supply-callout b { display: block; margin-bottom: var(--space-1); color: var(--color-action); font-weight: var(--font-weight-medium); }
+
+/* ---------------- 损耗水位 ---------------- */
+.supply-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-2); margin: var(--space-4) 0 0; }
+.supply-level { padding: var(--space-3); border: 1px solid var(--color-glass-edge); border-radius: var(--radius-control); background: var(--color-surface); }
+.supply-level dt { font-size: var(--font-size-12); color: var(--color-text-secondary); margin-bottom: var(--space-1); }
+.supply-level dd { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.supply-level dd strong { font-size: var(--font-size-18); color: var(--color-warning); font-variant-numeric: tabular-nums; }
+.supply-level dd span { font-size: var(--font-size-12); color: var(--color-text-muted); line-height: var(--line-height-body); }
+.supply-level:last-child:nth-child(odd) { grid-column: span 2; }
+
+/* ---------------- 数据说明 ---------------- */
+.supply-source { padding: var(--space-4); border-radius: var(--radius-glass-card); border: 1px dashed var(--color-border); background: var(--color-transparent); }
+.supply-source h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-14); font-weight: var(--font-weight-semibold); color: var(--color-text); }
+.supply-source p { margin: 0; font-size: var(--font-size-12); line-height: var(--line-height-body); color: var(--color-text-secondary); max-width: 100ch; }
+.supply-source-sub { margin-top: var(--space-3) !important; color: var(--color-text) !important; }
+.supply-pending-list { margin: var(--space-1) 0 0; padding-left: var(--space-5); font-size: var(--font-size-12); color: var(--color-text-secondary); }
+.supply-empty { padding: var(--space-8); text-align: center; border: 0; background: var(--color-transparent); }
+.supply-empty p { margin: 0 auto var(--space-3); max-width: 46ch; }
+
+/* ---------------- 窄屏 ---------------- */
+@media (max-width: 1099px) {
+  .supply-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .supply-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .supply-page .card-body { padding: var(--space-3); }
+  .supply-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .supply-cat { min-height: 68px; padding: var(--space-2) var(--space-3); }
+  .supply-cat strong { font-size: var(--font-size-14); }
+  .supply-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .supply-metric strong { font-size: var(--font-size-18); }
+  .supply-table { min-width: 720px; font-size: var(--font-size-14); }
+  .supply-swipe-hint { display: block; }
+  .supply-table th, .supply-table td { padding: var(--space-2); }
+  .supply-levels { grid-template-columns: minmax(0, 1fr); }
+  .supply-search { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supply-cat { transition: none; }
+}

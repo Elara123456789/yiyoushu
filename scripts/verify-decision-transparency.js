@@ -1,0 +1,24 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=n=>fs.readFileSync(path.join(__dirname,'../web',n),'utf8');
+const app=read('app.js'),context=vm.createContext({});
+vm.runInContext(app.slice(0,app.indexOf('async function api('))+read('decision-transparency.js'),context);
+const run=s=>vm.runInContext(s,context),checks=[];
+const best={supplier:{id:'sf',name:'顺发'},total:92,stock:30000,billable_qty:500,base_unit:'个',constraints:{checks:[{key:'deadline',ok:true}]}},previous={supplier:{id:'hf',name:'恒丰'},total:107,constraints:{failures:[{key:'budget'}]}};
+context.fixture={budget:100,supplier_pref:'last',last_supplier_id:'hf',deadline:null,candidates:{available:[best],unavailable:[previous]}};
+function check(name,f){f();checks.push(name);}
+check('配置齐全但无实际成功记录时只标待验证',()=>{run('S.aiConfig={mode:"model",configured:true};S.understanding=null');assert.ok(run('modelConnectionText()').includes('待验证'));});
+check('真实模型成功、连接失败及不调用模型的重算严格区分',()=>{run('S.understanding={engine:"model"}');assert.ok(run('modelConnectionText()').includes('已连接'));run('S.updatingConditions=true');assert.ok(run('modelConnectionText()').includes('不调用模型'));run('S.updatingConditions=false;S.understanding={engine:"unavailable"}');assert.ok(run('modelConnectionText()').includes('未连接'));});
+check('规则模式不会被包装为已调用模型',()=>{run('S.aiConfig={mode:"rules"};S.understanding={engine:"rules"}');assert.ok(run('modelConnectionText()').includes('规则'));assert.ok(!run('modelConnectionText()').includes('已连接'));});
+check('支付正式、沙箱、模拟和未知环境分别表达',()=>{run('S.provider={is_real:true}');assert.ok(run('paymentEnvironmentText()').includes('会发生真实扣款'));run('S.provider={is_sandbox:true}');assert.ok(run('paymentEnvironmentText()').includes('不发生真实扣款'));run('S.provider={mode:"local"}');assert.ok(run('paymentEnvironmentText()').includes('本地模拟'));run('S.provider={}');assert.ok(run('paymentEnvironmentText()').includes('未确认'));});
+check('预算图的92、107、100和7均来自传入业务字段',()=>{const h=run('recommendationBudgetHTML(fixture,fixture.candidates.available[0])');for(const text of ['¥92.00','¥107.00','¥100.00','¥7.00','¥8.00'])assert.ok(h.includes(text));assert.ok(h.includes('--budget-position:93.45794%'));assert.ok(h.includes('total − draft.budget'));});
+check('零预算合法且不除零，预算缺失不绘制假预算线',()=>{const zero=run('budgetComparisonHTML({...fixture,budget:0},[{c:{total:0},path:"quote",label:"零报价"}])');assert.ok(zero.includes('¥0.00'));assert.ok(!/NaN|Infinity/.test(zero));assert.equal(run('budgetComparisonHTML({...fixture,budget:null},[])'),'');});
+check('只有本次偏好的供应商淘汰时才解释偏好不豁免',()=>{assert.ok(run('preferenceExclusionHTML(fixture,fixture.candidates.unavailable[0])').includes('偏好不豁免'));assert.equal(run('preferenceExclusionHTML({...fixture,supplier_pref:"any"},fixture.candidates.unavailable[0])'),'');});
+check('未设交期不会宣称交期满足，预算余额不包装为节省',()=>{const h=run('recommendationReasonsHTML(fixture,fixture.candidates.available[0])');assert.ok(h.includes('未设到货截止'));assert.ok(h.includes('预算余额'));assert.ok(!h.includes('到货满足'));assert.ok(!h.includes('节省'));});
+check('候选按供应商ID去重，不把SKU数量当成供应商数量',()=>{run('S.draft={...fixture,candidates:{available:[...fixture.candidates.available,...fixture.candidates.available],unavailable:fixture.candidates.unavailable}};S.trace=[{tool:"search_catalog"}];S.elapsed=650');const h=run('decisionMetricsHTML()');assert.ok(h.includes('2 家'));assert.ok(h.includes('0.650 秒'));});
+check('缺失耗时显示未提供，真实零毫秒仍正确显示',()=>{run('S.elapsed=null');assert.ok(run('decisionMetricsHTML()').includes('未提供'));assert.ok(!run('decisionMetricsHTML()').includes('0.000 秒'));run('S.elapsed=0');assert.ok(run('decisionMetricsHTML()').includes('0.000 秒'));});
+check('真实请求等待期间不显示上一次的耗时和候选数',()=>{run('S.busy=true');const h=run('decisionMetricsHTML()');assert.ok(h.includes('获取中'));assert.ok(!h.includes('2 家'));run('S.busy=false');});
+check('报价来源缺失明确标注，来源文字安全转义',()=>{assert.ok(run('quoteSourceHTML({supplier:{name:"供应商"}})').includes('未提供'));assert.ok(run('quoteSourceHTML({source:"<script>source</script>",supplier:{name:"商家"}})').includes('&lt;script&gt;'));});
+check('真实用户反馈、付费数据和效率统计均为待补充',()=>{const h=run('pendingValidationHTML()');assert.equal((h.match(/待补充/g)||[]).length,4);for(const label of ['真实用户反馈','付费数据','效率统计'])assert.ok(h.includes(label));});
+check('新展示模块不发起业务请求或用计时器伪造状态',()=>{assert.ok(!/setTimeout|setInterval|requestAnimationFrame|\bfetch\s*\(|\bapi\s*\(/.test(read('decision-transparency.js')));});
+console.log(JSON.stringify({ok:true,checks},null,2));

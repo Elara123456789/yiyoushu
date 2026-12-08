@@ -1,0 +1,7 @@
+.amount { display: block; margin: 12rpx 0 4rpx; font-size: 56rpx; font-weight: 600; letter-spacing: -1rpx; }
+.amount-small { font-size: 32rpx; font-weight: 600; }
+.sec { font-size: 24rpx; color: #5A6B85; }
+.item { padding: 16rpx 0; border-bottom: 1rpx solid #EDF1F7; }
+.item:last-child { border-bottom: 0; }
+.item-name { display: block; font-size: 28rpx; font-weight: 600; margin-bottom: 6rpx; }
+.tip { margin-top: 24rpx; font-size: 22rpx; color: #8494AB; line-height: 1.7; text-align: center; }

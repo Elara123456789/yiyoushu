@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>阿数陪伴版 · 交互原型 · 蚁有数</title>
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="/prototype/ashu.css" />
+</head>
+<body data-screen="home" data-lab="off">
+
+<header class="ph-head">
+  <strong>阿数陪伴版 · 交互原型</strong>
+  <span>底部四个入口常驻；订单与我的读取本机真实数据</span>
+</header>
+
+<main class="stage">
+
+  <!-- ==================== 手机壳 ==================== -->
+  <section class="phone" id="phone" aria-label="阿数陪伴版原型">
+
+    <div class="status"><b>21:08</b><span>5G ▮▮▮ 87%</span></div>
+
+    <div class="screens" id="screens">
+
+      <!-- ---------- 首页 ---------- -->
+      <section class="screen is-on" data-screen="home" aria-label="首页">
+        <div class="home-top">
+          <button class="loc" type="button">中山 <span aria-hidden="true">▾</span></button>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+            <span>搜商品、商家、上次那单</span>
+          </label>
+          <button class="bell" type="button" aria-label="消息"></button>
+        </div>
+
+        <section class="brief">
+          <div class="ashu" data-state="idle" aria-hidden="true">
+            <span class="ashu-halo"></span>
+            <img src="/assets/ashu/ashu-board.webp" alt="" />
+          </div>
+          <div class="brief-body">
+            <span class="brief-kicker">阿数说</span>
+            <p class="brief-text" id="briefText">正在看一眼今天的采购…</p>
+          </div>
+        </section>
+
+        <div class="todos" id="homeTodos"></div>
+
+        <div class="sec-head"><h3>今天可以这样买</h3><span>点一句就开始</span></div>
+        <div class="talk">
+          <button class="talk-item primary" type="button" data-say="帮我买五百个一千毫升的打包盒，含运费不超过二百元">按示例来一单</button>
+          <button class="talk-item" type="button" data-say="再买上次那款，数量改成一千个">再买上次那款</button>
+          <button class="talk-item" type="button" data-say="以后每周五下午三点买五百个同款打包盒">设个周期任务</button>
+          <button class="talk-item" type="button" data-say="买点打包盒">只买一样，帮我挑</button>
+        </div>
+
+        <div class="sec-head"><h3>供应商动态</h3><span>3 家可下单</span></div>
+        <div class="rail-row">
+          <button class="sup" type="button">
+            <span class="sup-top"><span class="sup-logo">义</span><strong>义乌恒丰包装</strong></span>
+            <p>1000ml 打包盒 · 500 个起<br />48h 发货 · 满 800 包邮</p>
+            <span class="sup-tag">老供应商</span>
+          </button>
+          <button class="sup" type="button">
+            <span class="sup-top"><span class="sup-logo">东</span><strong>东莞顺发塑业</strong></span>
+            <p>整箱批发 · 24h 发货<br />含运费 ¥92 起</p>
+            <span class="sup-tag">最快到货</span>
+          </button>
+          <button class="sup" type="button">
+            <span class="sup-top"><span class="sup-logo">台</span><strong>台州鑫达包装</strong></span>
+            <p>加厚款 · 2000 个起<br />72h 发货</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ---------- 对话 ---------- -->
+      <section class="screen" data-screen="chat" aria-label="对话">
+        <header class="chat-top">
+          <div class="chat-ava ashu" id="chatAshu" data-state="idle">
+            <span class="ashu-ring"></span>
+            <img src="/assets/ashu/ashu-avatar.webp" alt="阿数" />
+          </div>
+          <div class="chat-who"><strong>阿数</strong><span>12月6日 · 打包盒采购</span></div>
+          <span class="chat-state" id="chatState">在等你说话</span>
+        </header>
+
+        <div class="thread" id="thread">
+          <div class="msg user"><div class="txt">买 500 个 1000ml 打包盒，含运费两百以内，后天前要到</div></div>
+          <div class="msg ashu">
+            <div class="ava"><img src="/assets/ashu/ashu-avatar.webp" alt="" /></div>
+            <div class="bubble">
+              <p class="say">三家里最便宜这家，含运费 <b>¥92</b>，比你上次那家少 <b>¥15</b>。</p>
+              <div class="plan">
+                <div class="plan-top">
+                  <div class="plan-name">东莞顺发塑业 <span>· 1000ml 整箱装</span></div>
+                  <span class="sup-tag">最快到货</span>
+                </div>
+                <p class="plan-price">¥92.00 <small>含运费</small></p>
+                <div class="plan-meta"><span>500 个</span><span>12-07 前到</span><span><b>比最高价省 ¥15</b></span></div>
+                <button class="plan-cta" type="button">确认并支付</button>
+              </div>
+              <div class="chips">
+                <button type="button">预算改 150</button>
+                <button type="button">数量改 1000</button>
+                <button type="button">换一家</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="composer">
+          <div class="compose-row">
+            <button class="plus" type="button" aria-label="添加附件">＋</button>
+            <input id="sayInput" type="text" placeholder="说一句要买什么，阿数来比价" autocomplete="off" />
+            <button class="mic" type="button" aria-label="按住说话">◉</button>
+          </div>
+          <p class="compliance">内容由 AI 生成，报价与库存以下单页为准</p>
+        </footer>
+      </section>
+
+      <!-- ---------- 订单 ---------- -->
+      <section class="screen" data-screen="orders" aria-label="订单">
+        <header class="screen-head">
+          <div><h2>采购订单</h2><p id="ordersSub">正在读取…</p></div>
+          <button class="ghost-btn" type="button" id="refreshOrders">刷新</button>
+        </header>
+        <div class="seg" role="group" aria-label="订单筛选">
+          <button type="button" class="is-on" data-filter="all">全部 <span id="countAll">0</span></button>
+          <button type="button" data-filter="todo">待处理 <span id="countTodo">0</span></button>
+          <button type="button" data-filter="done">已完成 <span id="countDone">0</span></button>
+        </div>
+        <div class="order-list" id="orderList">
+          <div class="sk-card"></div><div class="sk-card"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 我的 ---------- -->
+      <section class="screen" data-screen="me" aria-label="我的">
+        <header class="screen-head">
+          <div><h2>我的</h2><p>店铺信息、采购记忆与周期任务</p></div>
+        </header>
+
+        <section class="profile">
+          <span class="profile-logo">店</span>
+          <div class="profile-main">
+            <strong id="shopName">老陈快餐</strong>
+            <p id="shopAddr">读取收货信息…</p>
+          </div>
+          <span class="profile-badge" id="shopContact">—</span>
+        </section>
+
+        <section class="stat-row">
+          <div><strong id="statOrders">—</strong><span>累计采购</span></div>
+          <div><strong id="statSuppliers">—</strong><span>合作供应商</span></div>
+          <div><strong id="statItems">—</strong><span>记忆商品</span></div>
+        </section>
+
+        <div class="sec-head"><h3>周期采购任务</h3><span id="taskCount">—</span></div>
+        <div class="task-mini" id="taskMini"><p class="muted">读取中…</p></div>
+
+        <div class="sec-head"><h3>设置</h3><span></span></div>
+        <div class="list">
+          <button class="list-item" type="button" id="openLab">
+            <span>阿数状态与动效</span><span class="list-arrow">查看</span>
+          </button>
+          <button class="list-item" type="button" id="toggleMotion">
+            <span>界面动效</span><span class="list-value" id="motionValue">开</span>
+          </button>
+          <div class="list-item static">
+            <span>隐私说明</span><span class="list-value">对话只保存在本机</span>
+          </div>
+        </div>
+
+        <p class="about">蚁有数 · 商家采购 Agent v0.6.0<br />订单、任务、记忆读自本机接口；商品与价格是演示数据。</p>
+      </section>
+
+    </div><!-- /screens -->
+
+    <!-- ---------- 常驻底栏 ---------- -->
+    <nav class="dock" id="dock" aria-label="主功能">
+      <button type="button" class="is-on" data-go="home" aria-current="page">
+        <span class="dock-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg></span>首页
+      </button>
+      <button type="button" data-go="chat">
+        <span class="dock-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>对话
+      </button>
+      <button type="button" data-go="orders" class="has-badge">
+        <span class="dock-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l3 3v15H4V6h3zM8 10h8M8 14h8"/></svg></span>订单
+        <span class="dock-badge" id="orderBadge" hidden>0</span>
+      </button>
+      <button type="button" data-go="me">
+        <span class="dock-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg></span>我的
+      </button>
+    </nav>
+  </section>
+
+  <!-- ==================== 状态实验室（桌面常驻 / 手机弹层） ==================== -->
+  <aside class="lab" id="lab" aria-label="阿数状态与动效">
+    <div class="lab-head">
+      <div>
+        <h2>阿数状态实验室</h2>
+        <p>同一形象三种姿态：记录（board）、办公（desk）、确认（ok）。状态靠姿态 + 微动效 + 文案区分。</p>
+      </div>
+      <button class="lab-close" type="button" id="closeLab" aria-label="关闭状态面板">×</button>
+    </div>
+    <div class="lab-stage">
+      <div class="ashu" id="labAshu" data-state="idle">
+        <span class="ashu-halo"></span>
+        <span class="confetti"><i></i><i></i><i></i></span>
+        <img src="/assets/ashu/ashu-board.webp" alt="阿数状态示意" />
+      </div>
+    </div>
+    <p class="lab-caption" id="labCaption"><b>待机</b>呼吸 4s 循环，位移 2px。阿数不抢注意力。</p>
+    <div class="lab-btns" id="labBtns">
+      <button type="button" data-state="idle" class="is-on">待机</button>
+      <button type="button" data-state="thinking">理解中</button>
+      <button type="button" data-state="searching">比价中</button>
+      <button type="button" data-state="result">出方案</button>
+      <button type="button" data-state="paid">支付成功</button>
+      <button type="button" data-state="error">失败</button>
+    </div>
+    <p class="lab-note">节奏：按压 120ms · 状态切换 240–420ms · 等待表演只播一次，超过 1.5s 换进度文案 · 支付成功 600ms 一次，不循环。<br />系统「减少动态」下全部换成 160ms 淡入，阿数不做位移。</p>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+</main>
+
+<script src="/prototype/ashu.js"></script>
+</body>
+</html>

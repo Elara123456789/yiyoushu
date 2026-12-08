@@ -1,0 +1,7 @@
+.title { display: block; font-size: 40rpx; font-weight: 600; }
+.seg { display: flex; gap: 12rpx; }
+.seg-item { flex: 1; height: 64rpx; line-height: 64rpx; text-align: center; border-radius: 999rpx; background: #fff; color: #5A6B85; font-size: 24rpx; border: 1rpx solid #DCE7F5; }
+.seg-item.on { background: #E3EDFB; border-color: #CFE0F8; color: #2F5EA8; font-weight: 600; }
+.order { border: 1rpx solid #DCE7F5; }
+.order-name { display: block; margin-top: 12rpx; font-size: 30rpx; font-weight: 600; }
+.order-amt { font-size: 32rpx; font-weight: 600; }

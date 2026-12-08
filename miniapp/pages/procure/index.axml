@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="row">
+    <view>
+      <text class="title">采购订单</text>
+      <text class="muted">共 {{counts.all}} 笔 · 待处理 {{counts.todo}} 笔</text>
+    </view>
+    <view class="btn btn-ghost btn-small" onTap="load">刷新</view>
+  </view>
+
+  <view class="seg mt16">
+    <view class="seg-item {{filter === 'all' ? 'on' : ''}}" onTap="setFilter" data-f="all">全部 {{counts.all}}</view>
+    <view class="seg-item {{filter === 'todo' ? 'on' : ''}}" onTap="setFilter" data-f="todo">待处理 {{counts.todo}}</view>
+    <view class="seg-item {{filter === 'done' ? 'on' : ''}}" onTap="setFilter" data-f="done">已完成 {{counts.done}}</view>
+  </view>
+
+  <view a:if="{{error}}" class="error-box mt16"><text>{{error}}</text></view>
+  <view a:if="{{loading}}" class="card empty"><text>正在读取订单…</text></view>
+  <block a:else>
+    <view a:for="{{list}}" a:key="id" class="order card" onTap="goDetail" data-id="{{item.id}}">
+      <view class="row">
+        <text class="muted">{{item.no}}</text>
+        <text class="pill {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <text class="order-name">{{item.name}}</text>
+      <view class="row mt8">
+        <text class="muted">{{item.supplier}} · {{item.when}}</text>
+        <text class="order-amt">{{item.amount}}</text>
+      </view>
+    </view>
+    <view a:if="{{list.length === 0}}" class="card empty">
+      <text>{{filter === 'all' ? '还没有采购订单。去对话里说一句要买什么。' : '这个筛选下没有订单。'}}</text>
+      <view class="btn btn-primary btn-small mt16" onTap="goChat">去对话下单</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#182c49;font:16px/1.6 system-ui,sans-serif}main{max-width:720px;margin:32px auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 40px #1f427017}h1{font-size:26px}a{color:#285bb1}section>div,dl{border-top:1px solid #e6edf6;padding:14px 0}dt{color:#63758e}dd{margin:0 0 12px;font-weight:600}button{border:0;border-radius:10px;padding:12px 18px;background:#285bb1;color:white;font-size:16px;cursor:pointer}.secondary{background:#edf2fa;color:#285bb1}.notice{color:#63758e}#message{color:#9a4d20}@media(max-width:600px){main{margin:0;min-height:100vh;border-radius:0;padding:20px}}
+.agent-pay{border-top:1px solid #e6edf6;padding:14px 0}
+.agent-pay h3{font-size:17px;margin:0 0 4px}
+.agent-pay .mode-line{color:#63758e;font-size:13px;margin:0 0 10px}
+.agent-pay .flow{list-style:none;padding:0;margin:0 0 12px}
+.agent-pay .flow li{position:relative;padding:6px 0 6px 26px;font-size:14px;color:#182c49}
+.agent-pay .flow li::before{content:'';position:absolute;left:8px;top:12px;width:8px;height:8px;border-radius:50%;background:#c7d3e3}
+.agent-pay .flow li.stage-succeeded::before{background:#1a9e6b}
+.agent-pay .flow li.stage-failed::before{background:#c0392b}
+.agent-pay .flow li.stage-processing::before{background:#285bb1;box-shadow:0 0 0 3px #dbe7fb}
+.agent-pay .flow li.stage-authorized::before{background:#285bb1}
+.agent-pay .flow li:not(:last-child)::after{content:'';position:absolute;left:11px;top:20px;bottom:-2px;width:2px;background:#e6edf6}
+.agent-pay .processing{color:#285bb1;font-size:13px;margin:6px 0 0}
+.agent-pay .expired{color:#9a4d20;font-size:13px;margin:6px 0 0}
+.agent-pay .failed{color:#c0392b;font-size:13px;margin:6px 0 0}

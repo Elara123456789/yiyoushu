@@ -1,0 +1,19 @@
+.chat-page { display: flex; flex-direction: column; height: 100vh; background: #EDF4FF; }
+.thread { flex: 1; min-height: 0; padding: 24rpx 24rpx 12rpx; box-sizing: border-box; }
+.msg { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
+.msg.user { justify-content: flex-end; }
+.msg-ava { width: 64rpx; height: 64rpx; border-radius: 50%; background: #fff; flex: 0 0 64rpx; }
+.bubble { max-width: 78%; padding: 20rpx 24rpx; border-radius: 24rpx; background: #fff; }
+.bubble.agent { border-bottom-left-radius: 8rpx; }
+.bubble.user { background: #447AC8; color: #fff; border-bottom-right-radius: 8rpx; }
+.bubble-text { font-size: 28rpx; line-height: 1.6; white-space: pre-wrap; }
+.cand { margin: 8rpx 0 20rpx; }
+.cand-title { font-size: 24rpx; color: #5A6B85; margin-bottom: 12rpx; }
+.cand-card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 14rpx; border: 1rpx solid #DCE7F5; }
+.cand-name { font-size: 28rpx; font-weight: 600; }
+.cand-price { font-size: 32rpx; font-weight: 600; }
+.task-card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 20rpx; border: 1rpx solid #F2D9A8; }
+.composer { flex: 0 0 auto; display: flex; gap: 14rpx; padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom)); background: #fff; border-top: 1rpx solid #DCE7F5; }
+.composer-input { flex: 1; min-width: 0; height: 76rpx; padding: 0 24rpx; border-radius: 999rpx; background: #EDF4FF; font-size: 28rpx; }
+.composer-send { width: 120rpx; height: 76rpx; line-height: 76rpx; text-align: center; border-radius: 999rpx; background: #447AC8; color: #fff; font-size: 28rpx; }
+.composer-send.disabled { opacity: .5; }

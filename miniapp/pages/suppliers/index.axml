@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="search-row">
+    <input class="search" value="{{query}}" placeholder="搜商家、品类或品项" onInput="onQuery" />
+  </view>
+
+  <scroll-view scroll-x class="chips">
+    <view a:for="{{kinds}}" a:key="id" class="chip {{filterKind === item.id ? 'on' : ''}}" onTap="setKind" data-id="{{item.id}}">{{item.label}} {{item.count}}</view>
+  </scroll-view>
+  <scroll-view scroll-x class="chips">
+    <view a:for="{{cats}}" a:key="id" class="chip {{filterCat === item.id ? 'on' : ''}}" onTap="setCat" data-id="{{item.id}}">{{item.name}}{{item.id === 'all' ? '' : ' ' + item.count}}</view>
+  </scroll-view>
+
+  <view class="muted mt8">共 {{total}} 个节点 · 显示 {{list.length}} 个</view>
+
+  <view a:if="{{error}}" class="error-box mt16"><text>{{error}}</text></view>
+  <view a:if="{{loading}}" class="card empty"><text>正在读取供应商…</text></view>
+  <block a:else>
+    <view a:for="{{list}}" a:key="id" class="sup card" onTap="openDetail" data-id="{{item.id}}">
+      <view class="row">
+        <text class="sup-name">{{item.name}}</text>
+        <text class="pill">{{item.kindLabel}}</text>
+      </view>
+      <text class="muted mt8">{{item.subtitle}}</text>
+      <view class="row mt8">
+        <text class="muted">{{item.metricText}}</text>
+        <text class="go">进店 →</text>
+      </view>
+    </view>
+    <view a:if="{{list.length === 0}}" class="card empty"><text>没有匹配的节点，换个关键词或清除筛选。</text></view>
+  </block>
+</view>

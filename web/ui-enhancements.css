@@ -1,0 +1,108 @@
+/* Procurement UI review implementation: explicit result hierarchy and responsive panels. */
+html,body {font-size:var(--font-size-14);}
+.bubble,#chatInput,.welcome-lead,.spec,.cost-line,.sup-meta,.source,.empty p {font-size:var(--font-size-14);}
+.chat-status,.card-hint,.quick,.input-label,.input-hint,.breadcrumb,.provider-badge,.scenario-copy span,.workflow span,.welcome-foot,.sidebar-footer p {font-size:var(--font-size-12);}
+.tab,.scenario-copy strong,.kv dd,.pick-btn,.link-btn {font-size:var(--font-size-14);}
+.workflow strong {font-size:var(--font-size-12);}
+.welcome-section-head span,.welcome-kicker,.sup-meta,.source {font-size:var(--font-size-12);}
+.num,.recommendation-price strong,.cost-total b {font-variant-numeric:tabular-nums;}
+.provider-badge.signed {background:var(--amber-soft);color:var(--color-danger);border-color:var(--color-border);}
+.provider-badge.signed .dot {background:var(--amber);}
+.recommendation {padding:20px;border:1px solid var(--color-brand-border);background:var(--color-surface);}
+.recommendation h3 {font-size:var(--font-size-18);margin:14px 0 8px;}
+.recommendation p {line-height:1.7;margin:8px 0;font-size:var(--font-size-14);}
+.recommendation-price {display:flex;align-items:baseline;gap:16px;margin:16px 0 8px;flex-wrap:wrap;}
+.recommendation-price strong {font-size:var(--font-size-32);color:var(--blue-dark);font-weight:var(--font-weight-semibold);}
+.recommendation .btn {margin-top:16px;min-height:48px;width:100%;font-size:var(--font-size-14);}
+.constraint-tags,.value-metrics {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.value-metrics {border-top:1px solid var(--line);padding-top:12px;font-size:var(--font-size-12);}
+.value-metrics span {background:var(--color-surface);border-radius: var(--radius-control);padding:6px 8px;}
+.preference-note {color:var(--text-2);}
+.execution {padding:20px;}
+.execution ol {padding:12px 0 12px 24px;}
+.execution li {padding:8px 0;line-height:1.6;}
+.execution li span {display:block;color:var(--text-2);font-size:var(--font-size-12);}
+.execution details,.disclosure summary {padding:14px 0;}
+summary {cursor:pointer;line-height:1.7;color:var(--text-2);}
+summary:focus-visible {outline:2px solid var(--blue);outline-offset:3px;}
+.disclosure>summary {padding:18px 20px;}
+.kv-grid {margin-top:12px;}
+.reason::before {content:none;}
+.scenario:disabled {opacity:.65;cursor:default;box-shadow:none;}
+.ord {width:100%;text-align:left;background:var(--color-surface);border:1px solid var(--line);font:inherit;cursor:pointer;}
+.inline-error {background:var(--red-soft);color:var(--color-danger);border:1px solid var(--color-border);border-radius: var(--radius-control);padding:12px;margin-bottom:12px;font-size:var(--font-size-14);}
+.inline-error[hidden] {display:none;}
+.list-status {padding:28px;line-height:1.8;}
+.updated-at {font-size:var(--font-size-12);color:var(--text-3);}
+.empty .btn {display:inline-flex;margin-top:20px;min-height:44px;}
+.ico svg {width:36px;height:36px;fill:none;stroke:var(--blue);stroke-width:var(--icon-stroke);}
+.order-filter {display:flex;gap:12px;align-items:center;margin-bottom:12px;}
+.order-filter select {min-height:44px;border:1px solid var(--line);border-radius: var(--radius-control);padding:8px;background:var(--color-surface);font:inherit;}
+.nav-count {margin-left:auto;background:var(--color-sidebar);padding:2px 6px;border-radius: var(--radius-control);font-size:var(--font-size-12);}
+.workspace-switch {display:none;}
+.modal h4 {margin:18px 0 8px;}
+.modal p,.modal li {font-size:var(--font-size-14);line-height:1.8;}
+.modal ol {padding-left:22px;}
+.modal dd {overflow-wrap:anywhere;}
+.date-source {display:block;color:var(--text-3);font-size:var(--font-size-12);font-weight:var(--font-weight-regular);line-height:1.6;margin-top:6px;}
+.payment-state {font-weight:var(--font-weight-semibold);color:var(--text);}
+.payment-tech {margin:16px 0;}
+.payment-tech summary {padding:8px 0;}
+#mobileCapabilityInfo {display:none;}
+.modal-foot {flex-wrap:wrap;}
+.modal-foot .btn {white-space:normal;}
+.btn,.quick,.link-btn,.pick-btn,.ghost-btn {min-height:44px;}
+.send-btn {width:44px;height:44px;flex-basis:44px;}
+.app.nav-collapsed {grid-template-columns:112px minmax(0,1fr);}
+.nav-collapsed .brand-text,.nav-collapsed .sidebar-note>span,.nav-collapsed .sidebar-note>div,.nav-collapsed .sidebar-footer,.nav-collapsed .nav-label {display:none;}
+.nav-collapsed .tab {flex-direction:column;gap:4px;padding:10px 2px;font-size:var(--font-size-12);}
+.sidebar-note {padding-inline:0;gap:4px;}
+.sidebar-note .link-btn {text-align:left;white-space:normal;}
+@media (min-width:1001px) and (max-width:1399px) {
+ .app {grid-template-columns:176px minmax(0,1fr);}
+ #view-work.active {grid-template-columns:minmax(285px,.85fr) minmax(0,1.4fr);padding:20px;gap:16px;}
+}
+@media (max-width:1000px) {
+ .app[data-view]:not([data-view="work"]) {grid-template-rows:68px 0 minmax(0,1fr);}
+ .app,.app.nav-collapsed {grid-template-columns:148px minmax(0,1fr);grid-template-rows:68px 52px minmax(0,1fr);}
+ .sidebar {grid-row:1/-1;}
+ .workspace-switch {grid-column:2;display:flex;padding:4px 20px;gap:8px;}
+ .workspace-switch[hidden] {display:none;}
+ .workspace-switch button {flex:1;border:1px solid var(--line);background:var(--color-surface);border-radius: var(--radius-control);min-height:40px;font:inherit;cursor:pointer;}
+ .workspace-switch button[aria-pressed="true"] {background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dark);}
+ main {grid-row:3;}
+ #view-work.active {display:block;padding:12px 20px;height:100%;overflow:hidden;}
+ .col-chat {height:100%;}
+ .col-main {height:100%;overflow-y:auto;}
+ #view-work[data-panel="chat"] .col-main,#view-work[data-panel="plan"] .col-chat {display:none;}
+ .welcome {padding-top:8px;min-height:auto;}
+ .cand-grid {grid-template-columns:1fr;}
+}
+@media (max-width:760px) {
+ .app,.app.nav-collapsed {display:flex;height:100dvh;}
+ .sidebar {padding:10px 12px 0;}
+ .topbar {padding:8px 12px;min-height:44px;}
+ .workspace-switch {padding:4px 12px 8px;flex-shrink:0;}
+ #view-work.active {padding:8px 12px;}
+ .col-chat {height:100%;min-height:0;}
+ .col-main {flex-shrink:1;}
+ .provider-badge {max-width:none;font-size:var(--font-size-12);}
+ #mobileCapabilityInfo {display:block;font-size:var(--font-size-12);}
+ .topbar-right {display:flex;gap:8px;align-items:center;}
+ .breadcrumb {display:none;}
+ .topbar-right {margin-left:auto;}
+ .tab {min-height:44px;font-size:var(--font-size-12);}
+ .nav-count {margin-left:4px;}
+ .recommendation {padding:16px;}
+ .recommendation-price strong {font-size:var(--font-size-32);}
+ .col-head {padding:12px;}
+ .chat-foot {padding:12px;}
+ .modal-mask {padding:8px;}
+ .modal {max-height:94dvh;overflow:auto;}
+}
+
+.nav-count[hidden] {display:none;}
+
+/* Rejection explanations remain readable; only the unavailable action is muted. */
+.cand.dead { opacity: 1; background: var(--color-surface-subtle); }
+.cand.dead .pick-btn:disabled { cursor: not-allowed; opacity: .7; }

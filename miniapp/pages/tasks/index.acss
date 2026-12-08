@@ -1,0 +1,7 @@
+.title { display: block; font-size: 40rpx; font-weight: 600; }
+.task-title { flex: 1; font-size: 30rpx; font-weight: 600; }
+.kv { display: flex; gap: 16rpx; font-size: 26rpx; }
+.kv .muted { width: 140rpx; flex: 0 0 140rpx; }
+.warn { padding: 16rpx; border-radius: 16rpx; background: #FDF1D8; color: #8A5A00; font-size: 24rpx; }
+.actions { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 20rpx; }
+.actions .btn { flex: 0 0 auto; padding: 0 24rpx; }

@@ -1,0 +1,42 @@
+<view class="chat-page">
+  <scroll-view class="thread" scroll-y scroll-into-view="{{intoView}}" scroll-with-animation>
+    <view a:for="{{messages}}" a:key="key" id="{{item.key}}" class="msg {{item.role}}">
+      <image a:if="{{item.role === 'agent'}}" class="msg-ava" src="/images/ashu-avatar.png" mode="aspectFit" />
+      <view class="bubble {{item.role}}">
+        <text class="bubble-text">{{item.text}}</text>
+      </view>
+    </view>
+
+    <view a:if="{{candidates.length}}" class="cand">
+      <view class="cand-title">比完 {{candidates.length}} 家，点一家下单</view>
+      <view a:for="{{candidates}}" a:key="sku_id" class="cand-card" onTap="placeOrder" data-sku="{{item.sku_id}}">
+        <view class="row">
+          <text class="cand-name">{{item.name}}</text>
+          <text class="pill {{item.best ? 'green' : ''}}">{{item.best ? '推荐' : '备选'}}</text>
+        </view>
+        <view class="row mt8">
+          <text class="muted">{{item.supplier.name}} · {{item.eta_text}}</text>
+          <text class="cand-price">¥{{item.total}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view a:if="{{taskDraft}}" class="task-card">
+      <view class="row">
+        <text class="cand-name">周期需求卡 · 已记录</text>
+        <text class="pill amber">{{taskDraft.unmatched ? '商品待匹配' : '待确认'}}</text>
+      </view>
+      <text class="muted mt8">{{taskDraft.rule.label}}{{taskDraft.qty_text ? ' · 每次 ' + taskDraft.qty_text : ''}}{{taskDraft.budget !== null ? ' · 上限 ¥' + taskDraft.budget : ''}}</text>
+      <text a:if="{{taskDraft.unmatched}}" class="muted mt8">还差：{{taskDraft.missingText}}。补一句品类就能建单。</text>
+      <view class="btn btn-primary btn-small mt16" onTap="confirmTask">确认创建任务</view>
+    </view>
+
+    <view a:if="{{error}}" class="error-box mt16"><text>{{error}}</text></view>
+    <view a:if="{{sending}}" class="muted mt16"><text>阿数正在理…</text></view>
+  </scroll-view>
+
+  <view class="composer">
+    <input class="composer-input" value="{{input}}" placeholder="说一句要买什么，阿数来比价" onInput="onInput" onConfirm="send" confirm-type="send" />
+    <view class="composer-send {{sending ? 'disabled' : ''}}" onTap="send">{{sending ? '…' : '发送'}}</view>
+  </view>
+</view>
