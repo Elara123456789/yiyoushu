@@ -252,8 +252,8 @@
         '<div class="card"><h3>支付单</h3>'+
         '<div class="kv"><span>状态</span><b>'+esc(p.status||'无支付单')+'</b></div>'+
         '<div class="kv"><span>通道</span><b>'+esc(d.provider||'—')+'</b></div>'+
-        (p.pay_url?'<a class="btn" style="margin-top:10px" href="'+esc(p.pay_url)+'" target="_blank" rel="noopener">打开模拟收银台 ↗</a>':'')+
-        '<p class="muted" style="margin:9px 0 0">模拟网关，不发生真实资金交易。付完点「刷新状态」。</p></div>';
+        (p.pay_url?'<a class="btn" style="margin-top:10px" href="'+esc(p.pay_url)+'" target="_blank" rel="noopener">'+(p.is_real||(p.payment_mode==='sandbox_page_pay')?'打开支付宝收银台 ↗':'打开模拟收银台 ↗')+'</a>':'')+
+        '<p class="muted" style="margin:9px 0 0">'+(p.is_real||(p.payment_mode==='sandbox_page_pay')?'支付宝收银台（'+(p.payment_mode==='sandbox_page_pay'?'沙箱环境':'生产环境')+'），支付结果以服务端通知/查询为准。':'模拟网关，不发生真实资金交易。')+'付完点「刷新状态」。</p></div>';
       openSheet('订单详情',html);
     }).catch(function(e){ toast(e.message); });
   }
