@@ -1,0 +1,31 @@
+# Render 蓝图：把蚁有数一键部署成可点开的公网演示
+# 用法：Render Dashboard → Blueprints → New Blueprint Instance → 选本仓库
+services:
+  - type: web
+    name: yiyoushu-agent
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ALIPAY_ENV
+        value: sandbox
+      - key: ALIPAY_ALLOW_REAL
+        value: "0"
+      - key: AI_PAY_ENABLED
+        value: "0"
+      # 下面几项请在 Render 控制台填写（不要写进仓库）
+      - key: ALIPAY_APP_ID
+        sync: false
+      - key: ALIPAY_PRIVATE_KEY
+        sync: false
+      - key: ALIPAY_PUBLIC_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: SKILL_TOKEN
+        sync: false
