@@ -945,6 +945,26 @@ function skillGuard(req) {
 /** 服务发现 + Skill 原文：公开只读，Agent 拿令牌之前先读这两个（Agent Pay 链路的「发现服务」）。 */
 route('GET', /^\/api\/skill\/manifest$/, async () => skill.manifest());
 
+// Explicitly authenticated diagnostics; does not enable payment or modify orders.
+let productionCheckInFlight = null;
+let productionCheckCached = null;
+route('POST', /^\/api\/skill\/production-check$/, async (m, body, req) => {
+  const bad = skillGuard(req);
+  if (bad) return bad;
+  if (productionCheckCached && Date.now() - productionCheckCached.at < 60000) {
+    return productionCheckCached.report;
+  }
+  if (!productionCheckInFlight) {
+    productionCheckInFlight = require('./alipay/production-check').checkProduction()
+      .then(report => {
+        productionCheckCached = { at: Date.now(), report };
+        return report;
+      })
+      .finally(() => { productionCheckInFlight = null; });
+  }
+  return productionCheckInFlight;
+});
+
 route('GET', /^\/api\/skill\/skill-md$/, async () => {
   try {
     return { __raw: fs.readFileSync(path.join(__dirname, '..', 'SKILL', 'SKILL.md'), 'utf8') };
