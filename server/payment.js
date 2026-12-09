@@ -40,8 +40,8 @@ const alipay = {
   get label() {
     const m = keys.load().mode;
     if (m === 'real') {
-      // 双保险：只有显式 ALIPAY_ALLOW_REAL=1 才展示为真实交易，否则如实标注未开通
-      return paymentMode.realAllowed() ? '支付宝生产 · 电脑网站支付（真实交易）' : '支付宝生产 · 电脑网站支付（未开通）';
+      // 全站使用同一配置状态文案，不把本地开关解释为支付宝签约状态。
+      return paymentMode.describe('real_page_pay').label;
     }
     if (m === 'sandbox') return '支付宝 · 沙箱（电脑网站支付）';
     return '支付宝 · 模拟网关（真实签名）';
