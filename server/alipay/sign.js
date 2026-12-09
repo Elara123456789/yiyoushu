@@ -23,6 +23,7 @@
  */
 
 const crypto = require('crypto');
+const { rsaKey } = require('./key-format');
 
 /** 签名用：只剔除 sign（sign_type 参与签名） */
 const SIGN_EXCLUDE = ['sign'];
@@ -43,7 +44,7 @@ function buildSignContent(params, exclude) {
 /** 签名：返回 Base64 字符串（sign_type 参与签名） */
 function sign(params, privateKeyPem) {
   const content = buildSignContent(params, SIGN_EXCLUDE);
-  return crypto.createSign('RSA-SHA256').update(content, 'utf8').sign(privateKeyPem, 'base64');
+  return crypto.createSign('RSA-SHA256').update(content, 'utf8').sign(rsaKey(privateKeyPem, 'private'), 'base64');
 }
 
 /**
@@ -63,7 +64,7 @@ function verify(params, publicKeyPem) {
 function verifyContent(content, signature, publicKeyPem) {
   if (!content || !signature || !publicKeyPem) return false;
   try {
-    return crypto.createVerify('RSA-SHA256').update(content, 'utf8').verify(publicKeyPem, signature, 'base64');
+    return crypto.createVerify('RSA-SHA256').update(content, 'utf8').verify(rsaKey(publicKeyPem, 'public'), signature, 'base64');
   } catch (e) {
     return false;
   }
