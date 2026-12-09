@@ -198,7 +198,7 @@ async function queryTrade(outTradeNo) {
   const resp = parsed.json['alipay_trade_query_response'];
   if (!resp) return { ok: false, reason: 'bad_response', raw: body.text.slice(0, 300) };
   if (String(resp.code) !== '10000') {
-    return { ok: false, reason: resp.sub_code || resp.code || 'query_failed', message: resp.sub_msg || resp.msg, sign_verified: parsed.signVerified };
+    return { ok: false, reason: resp.sub_code || resp.code || 'query_failed', message: resp.sub_msg || resp.msg, sign_verified: parsed.signVerified, response_signature_present: Boolean(parsed.json.sign) };
   }
   return {
     ok: true,
@@ -208,6 +208,7 @@ async function queryTrade(outTradeNo) {
     total_amount: resp.total_amount,
     gmt_payment: resp.send_pay_date || null,
     sign_verified: parsed.signVerified,
+    response_signature_present: Boolean(parsed.json.sign),
   };
 }
 

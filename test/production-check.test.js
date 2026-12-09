@@ -55,6 +55,17 @@ test('never returns exception messages or uncontrolled gateway errors', async ()
   assert.ok(!JSON.stringify([thrown, response]).includes(secret));
 });
 
+test('malformed configured public key is reported without sending a signed query', async () => {
+  const report = await checkProduction({
+    keys: { info, load: () => ({ alipayPublic: 'NOT_A_KEY_SENTINEL' }) },
+    client: { queryTrade: async () => assert.fail('must not query with invalid verify material') },
+  });
+  assert.equal(report.alipay_public_key_format_valid, false);
+  assert.equal(report.query_attempted, false);
+  assert.equal(report.reason, 'alipay_public_key_format_error');
+  assert.ok(!JSON.stringify(report).includes('NOT_A_KEY_SENTINEL'));
+});
+
 for (const signed of [true, false]) {
   test(`actual query client preserves error-response signature verification: ${signed}`, async t => {
     const keys = require('../server/alipay/keys');
@@ -92,5 +103,6 @@ for (const signed of [true, false]) {
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'ACQ.TRADE_NOT_EXIST');
     assert.equal(result.sign_verified, signed);
+    assert.equal(result.response_signature_present, true);
   });
 }
