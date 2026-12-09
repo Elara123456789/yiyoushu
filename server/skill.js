@@ -18,6 +18,7 @@
  */
 
 const crypto = require('crypto');
+const reportService = require('./report-service');
 const catalog = require('./catalog');
 const orderSvc = require('./order');
 const payment = require('./payment');
@@ -66,9 +67,11 @@ function ctxOf(order) {
  */
 function listProducts(keyword) {
   const kw = String(keyword || '').trim();
+  const service = reportService.product();
+  const products = service ? [service, ...catalog.PRODUCTS] : catalog.PRODUCTS;
   const pool = kw
-    ? catalog.PRODUCTS.filter((p) => `${p.name} ${p.category || ''} ${catalog.specText(p)}`.includes(kw))
-    : catalog.PRODUCTS;
+    ? products.filter((p) => `${p.name} ${p.category || ''} ${catalog.specText(p)}`.includes(kw))
+    : products;
 
   return pool.slice(0, 20).map((p) => {
     const q = catalog.quote(p, p.moq || 1, p.base_unit);
@@ -246,7 +249,8 @@ function manifest() {
     schema: 'agent-service/v1',
     name: 'yiyoushu-purchase',
     title: '蚁有数 · 中小企业联合采购',
-    version: '1.1.0',
+    version: '1.2.0',
+    report_service: {sku_id: reportService.SKU, configured: !!reportService.product(), draft_requires: 'slots.report_brief'},
     track: 'agent-pay-pc',
     description: 'Agent 替餐饮商家完成耗材采购：选品 → 比价 → 建单 → 生成支付宝收银台 → 支付确认 → 履约回执。',
     base_url: base,
@@ -265,7 +269,7 @@ function manifest() {
         description: '建采购草稿单，金额由服务端 catalog.quote 计算',
         method: 'POST',
         path: '/api/skill/draft',
-        input: { items: '[{ sku_id, qty }]', sku_id: 'string (单选时)', slots: 'object (可选)' },
+        input: { items: '[{ sku_id, qty }]', sku_id: 'string (单选时)', slots: '报告需提供 report_brief（采购规格、数量及目标地区）' },
       },
       {
         name: 'create_cashier_url',

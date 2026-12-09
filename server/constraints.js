@@ -6,6 +6,8 @@ function evaluate(p, q, slots) {
   const add = (key, ok, error, reason) => checks.push({ key, ok: !!ok, error, reason });
   add('quantity', Number.isFinite(Number(slots.qty)) && Number(slots.qty) > 0 && !q.unknown_unit,
     'INVALID_QUANTITY', '采购数量须大于零，且数量单位必须能够明确换算');
+  if (p.service) add('service_quantity', Number(slots.qty) === 1 && (!slots.qty_unit || slots.qty_unit === '份'),
+    'INVALID_QUANTITY', '每份比价报告须单独下单，数量为一份');
   add('specification', (!slots.category || p.category === slots.category) &&
     (!(p.category === '打包盒' && slots.volume_ml != null) || Number(p.spec.volume_ml) === Number(slots.volume_ml)),
     'SPEC_MISMATCH', '商品品类或容量与采购需求不符');

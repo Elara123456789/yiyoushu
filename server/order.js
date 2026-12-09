@@ -13,6 +13,7 @@
  */
 const crypto = require('crypto');
 const store = require('./store');
+const reportService = require('./report-service');
 const catalog = require('./catalog');
 const constraints = require('./constraints');
 const payment = require('./payment');
@@ -98,6 +99,17 @@ function createFromDraft({ session_id, sku_id, slots, source = 'chat', task_id =
   const now = Date.now();
   const {prefs:pref}=require('./shop-settings')({merchant_id});
   const ttl = env.quoteTtlMs();
+  const requested = Array.isArray(items) && items.length ? items : [{sku_id}];
+  const isReport = requested.some(i => i.sku_id === reportService.SKU);
+  let reportFields = {};
+  if (isReport) {
+    if (!reportService.product()) return {ok:false, error:'SERVICE_UNAVAILABLE', message:'报告尚未配置价格和交付时限'};
+    if (requested.length !== 1 || source !== 'agent_skill') return {ok:false,error:'REPORT_ORDER_ONLY',message:'请在采购 Skill 中为一份比价报告单独建单'};
+    const brief = typeof slots?.report_brief === 'string' ? slots.report_brief.trim() : '';
+    if (!brief || brief.length > 1000) return {ok:false,error:'REPORT_BRIEF_REQUIRED',message:'请提供采购规格、数量及目标地区（最多 1000 字）'};
+    reportFields = { report_brief:brief, demo:false, simulated:false, data_origin:'merchant_service', source_ref:'merchant.report',
+      address:null, contact:null, plan_source:{type:'service',source_ref:'merchant.report',data_origin:'merchant_service'} };
+  }
 
   if (Array.isArray(items) && items.length) {
     const built = [];
@@ -150,6 +162,7 @@ function createFromDraft({ session_id, sku_id, slots, source = 'chat', task_id =
       plan_source: plan_source || { type: 'chat', source_ref: 'catalog.quote', generated_at: now, data_origin: 'demo' },
       review: null, fulfill_status: null, review_token_used: null,
     };
+    Object.assign(order, reportFields);
     db.orders[id] = order;
     store.save();
     return { ok: true, order };
@@ -203,6 +216,7 @@ function createFromDraft({ session_id, sku_id, slots, source = 'chat', task_id =
     review: null, fulfill_status: null, review_token_used: null,
   };
 
+  Object.assign(order, reportFields);
   db.orders[id] = order;
   store.save();
   return { ok: true, order };
@@ -224,6 +238,8 @@ function recompute(order) {
   for (const it of items) {
     const p = catalog.getProduct(it.sku_id);
     if (!p) return { ok: false, error: 'NO_PRODUCT', message: `商品不存在或已下架：${it.sku_id}`, order };
+    if (p.service && it.lead_time_hours !== p.lead_time_hours)
+      return {ok:false,error:'QUOTE_CHANGED',message:'交付时限已变化，请重新生成报告订单'};
     const want = it.want_qty_input != null ? it.want_qty_input : it.billable_qty;
     const unit = it.qty_unit || it.base_unit;
     const q = catalog.quote(p, want, unit);

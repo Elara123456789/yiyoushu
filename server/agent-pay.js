@@ -101,6 +101,7 @@ function setStage(p, stage) {
 function authorize(id) {
   const p = find(id);
   if (!p) return err('payment_not_found', '支付单不存在。', 404);
+  if (p.mode === 'real' || p.is_real) return err('REAL_PAYMENT', '生产支付不能使用模拟通道', 403);
   if (p.status === 'paid') return { ok: true, already: true, payment: p };
   if (TERMINAL.has(p.status)) return err('PAYMENT_CLOSED', '支付单已终结，不能授权。', 409);
   const f = ensureFlow(p);
@@ -119,6 +120,7 @@ function authorize(id) {
 function execute(id, opts = {}) {
   const p = find(id);
   if (!p) return err('payment_not_found', '支付单不存在。', 404);
+  if (p.mode === 'real' || p.is_real) return err('REAL_PAYMENT', '生产支付不能使用模拟通道', 403);
   const f = ensureFlow(p);
   const key = typeof opts.idempotency_key === 'string' ? opts.idempotency_key.trim() : '';
 
@@ -150,7 +152,7 @@ function execute(id, opts = {}) {
 
 /** 单笔超时检查：processing 且超过 expires_at → expired。 */
 function sweepOne(p) {
-  if (!p || p.status !== 'processing') return false;
+  if (!p || p.mode === 'real' || p.is_real || p.status !== 'processing') return false;
   const f = ensureFlow(p);
   if (!f.expires_at || Date.now() <= f.expires_at) return false;
   p.status = 'expired';
@@ -176,6 +178,7 @@ function callback(body = {}) {
 
   const p = find(payment_id);
   if (!p) return err('payment_not_found', '支付单不存在。', 404);
+  if (p.mode === 'real' || p.is_real) return err('REAL_PAYMENT', '生产支付不能使用模拟通道', 403);
 
   if (Number(amount).toFixed(2) !== Number(p.amount).toFixed(2)) {
     return err('AMOUNT_MISMATCH', '回调金额与支付单不一致。', 400);
@@ -235,6 +238,7 @@ function callback(body = {}) {
 function simulate(id, outcome, opts = {}) {
   const p = find(id);
   if (!p) return err('payment_not_found', '支付单不存在。', 404);
+  if (p.mode === 'real' || p.is_real) return err('REAL_PAYMENT', '生产支付不能使用模拟通道', 403);
   if (!['success', 'fail', 'timeout'].includes(outcome)) {
     return err('INVALID_OUTCOME', 'outcome 只能是 success / fail / timeout。', 400);
   }
@@ -266,6 +270,7 @@ function simulate(id, outcome, opts = {}) {
 function statusOf(id) {
   const p = find(id);
   if (!p) return err('payment_not_found', '支付单不存在。', 404);
+  if (p.mode === 'real' || p.is_real) return {ok:true,payment:p,stage:p.status,expires_at:null};
   sweepOne(p);
   const f = ensureFlow(p);
   return { ok: true, payment: p, stage: f.stage, expires_at: f.expires_at };

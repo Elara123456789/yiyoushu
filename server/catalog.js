@@ -5,6 +5,7 @@
  * 商品字段需从接口实际返回映射，不可沿用此处演示数据。
  */
 
+const reportService = require('./report-service');
 const SUPPLIERS = {
   sup_hf: {
     id: 'sup_hf',
@@ -1025,10 +1026,12 @@ const CATEGORY_VOLUMES = {
 };
 
 function getSupplier(id) {
+  if (id === reportService.SELLER) return {id, name: '本应用签约商户（自营服务）'};
   return SUPPLIERS[id] || { id, name: '未知供应商', city: '-', rating: 0, deals: 0, tags: [] };
 }
 
 function getProduct(id) {
+  if (id === reportService.SKU) return reportService.product();
   return PRODUCTS.find((p) => p.id === id) || null;
 }
 
@@ -1135,7 +1138,7 @@ function quote(p, wantQty, wantUnit) {
   const stockOk = p.stock >= billable;
 
   // 5) 预计到货（对齐工作时间）
-  const etaD = workdayEta(p.lead_time_hours);
+  const etaD = p.service ? new Date(Date.now() + p.lead_time_hours * 3600000) : workdayEta(p.lead_time_hours);
 
   return {
     sku_id: p.id,

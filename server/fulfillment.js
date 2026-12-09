@@ -11,6 +11,7 @@ function update(id, action, body, ctx) {
   assertRole(ctx, ['owner','manager']);
   const db = store.get();
   const order = scope.owned(db, 'orders', id, ctx);
+  if (order.report_brief) fail(409,'MANUAL_REPORT_DELIVERY','比价报告人工交付，不走实物模拟收发货');
   const receiptKey = 'rcv:' + id;
   if (action === 'receive' && (db.receipts[receiptKey] || scope.all(db,'stock_ledger',ctx).some(l => l.unique_key === 'ledger:' + receiptKey))) {
     fail(409,'DUPLICATE_RECEIVE','已收货，不重复入库。');

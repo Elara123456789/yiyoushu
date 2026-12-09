@@ -19,7 +19,7 @@
    heading.textContent=detail.order.no+' · '+(labels[detail.order.status]||detail.order.status);
    section.append(heading);
    // ---- Agent Pay 模拟流程：状态时间线 + 授权 / 发起 / 处理中 ----
-   if(detail.payment){
+   if(detail.payment && !detail.payment.is_real){
      const p=detail.payment, af=p.agent_pay_flow||{}, flow=p.flow||[];
      const box=document.createElement('div');box.className='agent-pay';
      const t=document.createElement('h3');t.textContent='Agent Pay 支付流程（模拟场景 · 非真实交易）';box.append(t);
@@ -62,7 +62,7 @@
    }
    msg.textContent=detail.receipt?'已收货，不重复入库。':'';
    if(detail.order.status==='awaiting_payment' && detail.payment?.pay_url){
-     const link=document.createElement('a');link.href=detail.payment.pay_url;link.textContent='进入模拟收银台';section.append(link);
+     const link=document.createElement('a');link.href=detail.payment.pay_url;link.textContent=detail.payment.is_real?'查看支付宝收银台':'进入模拟收银台';section.append(link);
    }
    if(detail.order.status==='awaiting_payment' && detail.payment?.payment_mode==='mock_ui'){
      for(const [label,outcome] of [['模拟支付成功','success'],['模拟支付失败','fail']]){
@@ -70,6 +70,10 @@
        button.onclick=async()=>{try{await api('/api/payments/'+detail.payment.id+'/simulate',{outcome});await showProgress(await api(endpoint));}catch(e){msg.textContent=e.message;}};section.append(button);
      }
      if(detail.payment.status==='failed')msg.textContent='模拟支付失败，可重试或返回采购页。';
+   }
+   if(detail.order.report_brief){
+     if(detail.order.status==='paid'){heading.textContent=detail.order.no+' · 服务费已支付';msg.textContent='请按约定渠道联系商户领取报告。';}
+     return;
    }
    if(!['paid','shipped'].includes(detail.order.status)) return;
    const ship=detail.order.status==='paid';
@@ -95,8 +99,9 @@
  try{const detail=await api(endpoint);if(detail.order.status!=='awaiting_confirm'){await showProgress(detail);return;}const r=await api('/api/orders/'+encodeURIComponent(id)+'/review',{}),o=r.order,q=r.quote;
  document.getElementById('mode').textContent='支付模式：'+(r.payment_mode.label||r.payment_mode.mode||JSON.stringify(r.payment_mode));
  // 当前订单商品来自 catalog.js 的演示商品库，供应商名称不代表支付宝实际收款账户。
- document.getElementById('items').innerHTML=o.items.map(i=>'<p><strong>'+esc(i.name)+'</strong><br>'+esc(i.spec_text)+' · '+esc(i.billable_qty)+esc(i.base_unit)+'<br>商品供应商（演示数据）：'+esc(i.supplier?.name)+'</p>').join('');
+ document.getElementById('items').innerHTML=o.items.map(i=>'<p><strong>'+esc(i.name)+'</strong><br>'+esc(i.spec_text)+' · '+esc(i.billable_qty)+esc(i.base_unit)+(o.report_brief?'<br>服务提供方：':'<br>商品供应商（演示数据）：')+esc(i.supplier?.name)+'</p>').join('');
  const rows=[['货款','¥'+Number(q.goods_amount).toFixed(2)],['运费','¥'+Number(q.freight).toFixed(2)],['总额（服务端计算）','¥'+Number(q.total).toFixed(2)],['收货信息',o.address],['交期',o.deadline_text],['报价有效期',new Date(q.quote_valid_until).toLocaleString('zh-CN')],['方案来源',q.source_ref]];
+ if(o.report_brief){rows[0][0]='报告服务费';rows.splice(3,2,['报告需求',o.report_brief],['交付时限','付款后 '+o.items[0].lead_time_hours+' 小时内']);}
  document.getElementById('details').innerHTML=rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('');
  msg.textContent='';document.getElementById('content').hidden=false;
  document.getElementById('confirm').onclick=async function(){this.disabled=true;try{const c=await api('/api/orders/'+encodeURIComponent(id)+'/confirm',{review_token:r.review_token,idempotency_key:'review-'+id});if(c.payment?.pay_url)location.href=c.payment.pay_url;else await showProgress(await api(endpoint))}catch(e){msg.textContent=e.message;document.getElementById('retry').hidden=false;this.disabled=true}};

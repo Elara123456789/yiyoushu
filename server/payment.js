@@ -52,6 +52,9 @@ const alipay = {
     if (keys.load().mode === 'real' && !paymentMode.realAllowed()) {
       throw new Error('生产支付未启用：请在 .env 设置 ALIPAY_ALLOW_REAL=1（前提是已完成签约与真实商户资质）');
     }
+    if (keys.load().mode === 'real' && !require('./report-service').canCharge(order)) {
+      throw new Error('生产收银台仅接受当前已配置的单份自营比价报告，请重新核对服务和报价');
+    }
     const db = store.get();
     const id = store.uid('pay');
     const item = order.items[0];
@@ -218,7 +221,7 @@ const providers = { alipay, mock };
 
 /** 结算后补写 flow（成功/失败/关闭），供前端动态展示 */
 function markFlowSettled(p, outcome) {
-  if (!p) return;
+  if (!p || p.mode === 'real' || p.is_real) return;
   const flow = agentPay.ensureFlow(p);
   flow.settled_at = Date.now();
   if (outcome === 'paid') {
@@ -247,6 +250,7 @@ module.exports = {
   currentMode,
   keys,
   create(order) {
+    if (order.report_brief && !current().isReal) throw new Error('自营报告仅接受生产支付，当前可查价、建草稿');
     const p = current().create(order);
     // v1.0 T05：支付记录统一带 payment_mode/is_real/is_simulated/label/merchant_id。
     // 只增不减，两个 provider 的原始字段全部保留。
@@ -259,8 +263,10 @@ module.exports = {
     p.agent_pay = info.agent_pay;
     p.merchant_id = order.merchant_id || env.defaultMerchantId();
     // v1.1：agent pay 模拟流程元数据 + 状态流转起点（与 p.agent_pay 模式描述分开存）
-    agentPay.ensureFlow(p);
-    agentPay.pushStage(p, 'created', '支付单已创建，等待 Agent 授权');
+    if (!p.is_real) {
+      agentPay.ensureFlow(p);
+      agentPay.pushStage(p, 'created', '支付单已创建，等待 Agent 授权');
+    }
     store.save();
     return p;
   },
@@ -273,6 +279,7 @@ module.exports = {
   settle(id, outcome) {
     // 幂等复核：已入账的支付单直接返回 already，绝不二次入账。
     const existing = current().query(id);
+    if (existing?.mode === 'real' || existing?.is_real) return {ok:false,error:'REAL_PAYMENT'};
     if (existing && existing.status === 'paid') {
       return { ok: true, already: true, payment: existing };
     }
