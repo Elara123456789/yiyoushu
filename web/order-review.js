@@ -94,7 +94,8 @@
  }
  try{const detail=await api(endpoint);if(detail.order.status!=='awaiting_confirm'){await showProgress(detail);return;}const r=await api('/api/orders/'+encodeURIComponent(id)+'/review',{}),o=r.order,q=r.quote;
  document.getElementById('mode').textContent='支付模式：'+(r.payment_mode.label||r.payment_mode.mode||JSON.stringify(r.payment_mode));
- document.getElementById('items').innerHTML=o.items.map(i=>'<p><strong>'+esc(i.name)+'</strong><br>'+esc(i.spec_text)+' · '+esc(i.billable_qty)+esc(i.base_unit)+'<br>收款方：'+esc(i.supplier?.name)+'</p>').join('');
+ // 当前订单商品来自 catalog.js 的演示商品库，供应商名称不代表支付宝实际收款账户。
+ document.getElementById('items').innerHTML=o.items.map(i=>'<p><strong>'+esc(i.name)+'</strong><br>'+esc(i.spec_text)+' · '+esc(i.billable_qty)+esc(i.base_unit)+'<br>商品供应商（演示数据）：'+esc(i.supplier?.name)+'</p>').join('');
  const rows=[['货款','¥'+Number(q.goods_amount).toFixed(2)],['运费','¥'+Number(q.freight).toFixed(2)],['总额（服务端计算）','¥'+Number(q.total).toFixed(2)],['收货信息',o.address],['交期',o.deadline_text],['报价有效期',new Date(q.quote_valid_until).toLocaleString('zh-CN')],['方案来源',q.source_ref]];
  document.getElementById('details').innerHTML=rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('');
  msg.textContent='';document.getElementById('content').hidden=false;
